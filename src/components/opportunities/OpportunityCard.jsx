@@ -1,4 +1,5 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Sparkles } from 'lucide-react'
+import { opportunityCategories } from '../../data/opportunities.js'
 
 function OpportunityCard({ opportunity, onDetails }) {
   const {
@@ -10,12 +11,22 @@ function OpportunityCard({ opportunity, onDetails }) {
     title,
     type,
   } = opportunity
+  const CategoryIcon =
+    opportunityCategories.find((item) => item.label === category)?.icon ??
+    Sparkles
+  const categoryKey = category.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
   return (
-    <article className="opportunity-card">
+    <article className="opportunity-card" data-category={categoryKey}>
       <div className="opportunity-card-topline">
-        <span className="opportunity-demo-status">{status}</span>
         <span className="opportunity-category-tag">{category}</span>
+        <span className="opportunity-demo-status">{status}</span>
+      </div>
+      <div aria-hidden="true" className="opportunity-card-visual">
+        <span className="opportunity-card-symbol">
+          <CategoryIcon size={31} strokeWidth={1.55} />
+        </span>
+        <span className="opportunity-card-visual-label">A place to begin</span>
       </div>
       <div className="opportunity-card-content">
         <p className="opportunity-type">{type}</p>

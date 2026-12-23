@@ -2,8 +2,10 @@ import { useRef, useState } from 'react'
 import { ArrowRight, Compass, RotateCcw, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import ButtonLink from '../components/common/ButtonLink.jsx'
+import EditorialPhoto from '../components/common/EditorialPhoto.jsx'
 import Reveal from '../components/common/Reveal.jsx'
 import usePageMetadata from '../hooks/usePageMetadata.js'
+import { visualStories } from '../data/photography.js'
 import {
   getJourneyRecommendations,
   journeyExperienceLevels,
@@ -80,16 +82,13 @@ function JourneyPage() {
               Build my path <ArrowRight aria-hidden="true" size={17} />
             </a>
           </Reveal>
-          <div aria-hidden="true" className="journey-hero-art">
-            <div className="journey-orbit journey-orbit-one" />
-            <div className="journey-orbit journey-orbit-two" />
-            <span className="journey-orbit-dot journey-dot-one" />
-            <span className="journey-orbit-dot journey-dot-two" />
-            <span className="journey-orbit-dot journey-dot-three" />
-            <span className="journey-art-label">YOUR INTERESTS</span>
-            <strong>possibility<br />in motion</strong>
-            <span className="journey-art-caption">ONE STEP AT A TIME</span>
-          </div>
+          <Reveal className="journey-hero-art">
+            <EditorialPhoto
+              className="journey-hero-photo"
+              image={visualStories.journey}
+              priority
+            />
+          </Reveal>
         </div>
       </section>
 

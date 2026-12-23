@@ -1,21 +1,8 @@
-import { ArrowUpRight, Building2, GraduationCap, UserRound, UsersRound } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import EditorialPhoto from '../common/EditorialPhoto.jsx'
 import Reveal from '../common/Reveal.jsx'
-
-const communityGroups = [
-  { className: 'community-students', icon: GraduationCap, label: 'Students' },
-  {
-    className: 'community-professionals',
-    icon: UserRound,
-    label: 'Young professionals',
-  },
-  { className: 'community-colleges', icon: Building2, label: 'Colleges' },
-  {
-    className: 'community-organizations',
-    icon: UsersRound,
-    label: 'Organizations',
-  },
-]
+import { visualStories } from '../../data/photography.js'
 
 function CommunitySection() {
   return (
@@ -49,32 +36,10 @@ function CommunitySection() {
           </div>
         </Reveal>
         <Reveal className="community-visual-wrap" delay={0.12}>
-          <div
-            aria-label="A visual map showing students, young professionals, colleges, and organizations connected through InteractUp"
-            className="community-visual"
-            role="img"
-          >
-            <svg
-              aria-hidden="true"
-              className="community-lines"
-              fill="none"
-              viewBox="0 0 500 400"
-            >
-              <path d="M250 199 118 92M250 199 382 92M250 199 118 308M250 199 382 308M118 92 382 308M382 92 118 308" />
-            </svg>
-            <div className="community-center">
-              <span>InteractUp</span>
-              <small>connection point</small>
-            </div>
-            {communityGroups.map(({ className, icon: Icon, label }) => (
-              <div className={`community-node ${className}`} key={label}>
-                <span className="community-node-icon">
-                  <Icon aria-hidden="true" size={18} strokeWidth={1.8} />
-                </span>
-                <span>{label}</span>
-              </div>
-            ))}
-          </div>
+          <EditorialPhoto
+            className="home-community-photo"
+            image={visualStories.homeCommunity}
+          />
         </Reveal>
       </div>
     </section>

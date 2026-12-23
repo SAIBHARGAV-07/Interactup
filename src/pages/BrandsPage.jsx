@@ -6,8 +6,10 @@ import {
   UsersRound,
 } from 'lucide-react'
 import ButtonLink from '../components/common/ButtonLink.jsx'
+import EditorialPhoto from '../components/common/EditorialPhoto.jsx'
 import Reveal from '../components/common/Reveal.jsx'
 import usePageMetadata from '../hooks/usePageMetadata.js'
+import { visualStories } from '../data/photography.js'
 import './EngagementPages.css'
 
 const brandPossibilities = [
@@ -58,14 +60,13 @@ function BrandsPage() {
               </a>
             </div>
           </Reveal>
-          <div aria-hidden="true" className="brands-hero-art">
-            <div className="brands-art-word">IDEAS<br /><span>MEET</span><br />PEOPLE</div>
-            <span className="brands-art-line line-a" />
-            <span className="brands-art-line line-b" />
-            <span className="brands-art-point point-a" />
-            <span className="brands-art-point point-b" />
-            <span className="brands-art-point point-c" />
-          </div>
+          <Reveal className="brands-hero-art">
+            <EditorialPhoto
+              className="brands-hero-photo"
+              image={visualStories.brands}
+              priority
+            />
+          </Reveal>
         </div>
       </section>
 

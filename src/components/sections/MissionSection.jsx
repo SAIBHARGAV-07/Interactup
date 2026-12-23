@@ -1,6 +1,8 @@
 import { ArrowUpRight, Lightbulb, Network, Sparkles, UsersRound } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import EditorialPhoto from '../common/EditorialPhoto.jsx'
 import Reveal from '../common/Reveal.jsx'
+import { visualStories } from '../../data/photography.js'
 
 const values = [
   { icon: UsersRound, label: 'Leadership' },
@@ -12,17 +14,9 @@ const values = [
 function MissionSection() {
   return (
     <section aria-labelledby="mission-title" className="mission-section" id="mission">
-      <div className="container mission-layout">
-        <Reveal className="mission-aside">
-          <span className="section-index">01 / THE WHY</span>
-          <div aria-hidden="true" className="mission-mark">
-            <span />
-            <span />
-            <span />
-          </div>
-          <p>Potential needs room to move.</p>
-        </Reveal>
+      <div className="container mission-layout mission-editorial-layout">
         <Reveal className="mission-copy" delay={0.08}>
+          <span className="section-index">01 / THE WHY</span>
           <p className="eyebrow">A platform for possibility</p>
           <h2 id="mission-title">
             Empowerment is more than a seat at the table.
@@ -37,6 +31,12 @@ function MissionSection() {
             More about InteractUp
             <ArrowUpRight aria-hidden="true" size={17} />
           </Link>
+        </Reveal>
+        <Reveal className="mission-photo-wrap" delay={0.16}>
+          <EditorialPhoto
+            className="home-mission-photo"
+            image={visualStories.homeWorkshop}
+          />
         </Reveal>
         <div aria-label="InteractUp values" className="mission-values">
           {values.map(({ icon: Icon, label }, index) => (

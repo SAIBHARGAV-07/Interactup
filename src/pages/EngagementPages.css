@@ -1524,3 +1524,261 @@
   .eng-closing-content > div:nth-child(2) { flex-basis: calc(100% - 48px); }
   .brands-art-word { font-size: 3.1rem; }
 }
+
+.campus-ways-grid {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  grid-template-rows: repeat(2, minmax(210px, auto));
+  gap: 14px;
+}
+
+.campus-way {
+  min-height: 0;
+  padding: clamp(24px, 3vw, 36px);
+  border: 0;
+  border-top: 1px solid #d5deea;
+  background: #ffffff;
+}
+
+.campus-way:first-child {
+  display: flex;
+  min-height: 434px;
+  flex-direction: column;
+  justify-content: flex-end;
+  grid-row: span 2;
+  padding: clamp(28px, 4vw, 48px);
+  border: 0;
+  background:
+    radial-gradient(ellipse at 86% 12%, rgba(6, 182, 212, 0.18), transparent 34%),
+    #111827;
+  color: #ffffff;
+}
+
+.campus-way:first-child .campus-way-icon {
+  background: rgba(141, 227, 238, 0.12);
+  color: #8de3ee;
+}
+
+.campus-way:first-child .campus-way-index {
+  color: #8de3ee;
+}
+
+.campus-way:first-child h3,
+.college-benefit:first-child h3,
+.brand-possibility:first-child h3 {
+  color: #f8faff;
+}
+
+.campus-way:first-child p {
+  color: #c3cee0;
+}
+
+.campus-way-icon {
+  width: 43px;
+  height: 43px;
+  margin-bottom: 24px;
+  background: #eef4ff;
+}
+
+.campus-way-index {
+  top: 29px;
+  right: 29px;
+  color: #708098;
+}
+
+.campus-way h3 {
+  max-width: 17ch;
+  font-size: clamp(1.16rem, 1.7vw, 1.45rem);
+  letter-spacing: -0.035em;
+}
+
+.campus-way p {
+  max-width: 460px;
+  color: #5f6d82;
+  line-height: 1.75;
+}
+
+.college-benefits-grid {
+  grid-template-columns: minmax(0, 1.08fr) repeat(2, minmax(0, 0.96fr));
+  gap: 0;
+}
+
+.college-benefit {
+  min-height: 310px;
+  padding: 34px 30px;
+  border-top: 1px solid #dce4ef;
+}
+
+.college-benefit:first-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 36px;
+  border: 0;
+  background: #111827;
+  color: #ffffff;
+}
+
+.college-benefit:first-child > svg {
+  color: #8de3ee;
+}
+
+.college-benefit:first-child > span {
+  color: #8de3ee;
+}
+
+.college-benefit:first-child p {
+  color: #c3cee0;
+}
+
+.college-benefit:nth-child(2),
+.college-benefit:nth-child(3) {
+  border-left: 1px solid #e3e8f0;
+}
+
+.college-benefit > svg {
+  margin-bottom: 46px;
+}
+
+.college-benefit h3 {
+  max-width: 15ch;
+  font-size: 1.3rem;
+  letter-spacing: -0.035em;
+}
+
+.college-benefit p {
+  color: #617087;
+  line-height: 1.75;
+}
+
+.brand-possibility-grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+}
+
+.brand-possibility {
+  min-height: 300px;
+  padding: 30px 28px;
+  border-top: 2px solid #d6deea;
+  background: #ffffff;
+}
+
+.brand-possibility:first-child {
+  display: flex;
+  min-height: 340px;
+  flex-direction: column;
+  justify-content: flex-end;
+  grid-column: span 6;
+  padding: clamp(30px, 4vw, 48px);
+  border: 0;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(79, 70, 229, 0.3), transparent 36%),
+    #111827;
+  color: #ffffff;
+}
+
+.brand-possibility:nth-child(2),
+.brand-possibility:nth-child(3) {
+  grid-column: span 3;
+}
+
+.brand-possibility:first-child .brand-possibility-icon {
+  background: rgba(141, 227, 238, 0.12);
+  color: #8de3ee;
+}
+
+.brand-possibility:first-child .brand-possibility-index {
+  color: #8de3ee;
+}
+
+.brand-possibility:first-child p {
+  color: #c3cee0;
+}
+
+.brand-possibility-icon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 34px;
+  border-radius: 0;
+}
+
+.brand-possibility-index {
+  color: #77869b;
+}
+
+.brand-possibility h3 {
+  max-width: 16ch;
+  font-size: clamp(1.1rem, 1.5vw, 1.32rem);
+  letter-spacing: -0.03em;
+}
+
+.brand-possibility p {
+  color: #5f6d82;
+  line-height: 1.75;
+}
+
+@media (max-width: 900px) {
+  .campus-ways-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+
+  .campus-way:first-child {
+    min-height: 310px;
+    grid-row: auto;
+  }
+
+  .college-benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .college-benefit:first-child {
+    grid-column: 1 / -1;
+    min-height: 260px;
+  }
+
+  .brand-possibility-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brand-possibility:first-child {
+    grid-column: 1 / -1;
+    min-height: 280px;
+  }
+
+  .brand-possibility:nth-child(2),
+  .brand-possibility:nth-child(3) {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 700px) {
+  .campus-ways-grid,
+  .college-benefits-grid,
+  .brand-possibility-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .campus-way:first-child,
+  .college-benefit:first-child,
+  .brand-possibility:first-child {
+    grid-column: auto;
+    min-height: 260px;
+  }
+
+  .college-benefit:nth-child(2),
+  .college-benefit:nth-child(3) {
+    border-left: 0;
+  }
+
+  .college-benefit {
+    min-height: 250px;
+    padding-inline: 8px;
+  }
+
+  .brand-possibility:nth-child(2),
+  .brand-possibility:nth-child(3) {
+    grid-column: auto;
+    min-height: 230px;
+  }
+}

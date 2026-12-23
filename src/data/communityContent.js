@@ -179,29 +179,26 @@ export const communityJourney = [
 export const communityHighlights = [
   {
     number: '01',
-    icon: Lightbulb,
     label: 'IDEAS IN CONVERSATION',
     title: 'A thought becomes a starting point.',
     description:
-      'A conceptual illustration of questions and perspectives meeting around an early idea.',
-    visual: 'idea',
+      'An illustrative scene of people developing an idea through focused conversation.',
+    photo: 'communityIdeas',
   },
   {
     number: '02',
-    icon: UsersRound,
     label: 'STRENGTHS IN COMMON',
     title: 'Different strengths, shared direction.',
     description:
-      'An imagined collaboration shaped by listening, trust, and shared purpose.',
-    visual: 'connection',
+      'An editorial photograph suggesting an exchange of perspectives in a collaborative session.',
+    photo: 'communityCollaboration',
   },
   {
     number: '03',
-    icon: Sparkles,
     label: 'ROOM TO EXPERIMENT',
     title: 'Make, learn, and try again.',
     description:
-      'A thematic sketch of curiosity in action—not a record of a real InteractUp event.',
-    visual: 'creation',
+      'A conceptual depiction of informal community and shared conversation.',
+    photo: 'communityConnection',
   },
 ]

@@ -9,9 +9,11 @@ import {
   Timer,
 } from 'lucide-react'
 import ButtonLink from '../components/common/ButtonLink.jsx'
+import EditorialPhoto from '../components/common/EditorialPhoto.jsx'
 import Reveal from '../components/common/Reveal.jsx'
 import usePageMetadata from '../hooks/usePageMetadata.js'
 import { speechTopicCategories, speechTopics } from '../data/engagementContent.js'
+import { visualStories } from '../data/photography.js'
 import './EngagementPages.css'
 
 const assessmentAreas = ['Clarity', 'Confidence', 'Structure', 'Engagement']
@@ -127,14 +129,13 @@ function SpeakUpPage() {
               Start a practice round <ArrowRight aria-hidden="true" size={17} />
             </a>
           </Reveal>
-          <div aria-hidden="true" className="speakup-hero-art">
-            <span className="speakup-signal signal-one" />
-            <span className="speakup-signal signal-two" />
-            <span className="speakup-signal signal-three" />
-            <div className="speakup-art-core">YOUR<br />IDEA</div>
-            <span className="speakup-art-word">SAY IT</span>
-            <span className="speakup-art-caption">THOUGHT → VOICE → CONNECTION</span>
-          </div>
+          <Reveal className="speakup-hero-art">
+            <EditorialPhoto
+              className="speakup-hero-photo"
+              image={visualStories.speakup}
+              priority
+            />
+          </Reveal>
         </div>
       </section>
 

@@ -1,19 +1,8 @@
-import {
-  ArrowDown,
-  Compass,
-  Lightbulb,
-  Sparkles,
-  Target,
-} from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 import ButtonLink from '../common/ButtonLink.jsx'
+import EditorialPhoto from '../common/EditorialPhoto.jsx'
 import Reveal from '../common/Reveal.jsx'
-
-const heroIdeas = [
-  { className: 'about-idea-one', icon: Lightbulb, label: 'Ideas' },
-  { className: 'about-idea-two', icon: Compass, label: 'Leadership' },
-  { className: 'about-idea-three', icon: Sparkles, label: 'Opportunity' },
-  { className: 'about-idea-four', icon: Target, label: 'Impact' },
-]
+import { visualStories } from '../../data/photography.js'
 
 function AboutHero() {
   return (
@@ -43,41 +32,11 @@ function AboutHero() {
         </Reveal>
 
         <Reveal className="about-hero-art-wrap" delay={0.12}>
-          <div
-            aria-label="An abstract network showing young people connected to ideas, leadership, opportunity, and impact"
-            className="about-hero-art"
-            role="img"
-          >
-            <div aria-hidden="true" className="about-hero-orbit orbit-wide" />
-            <div aria-hidden="true" className="about-hero-orbit orbit-tall" />
-            <svg
-              aria-hidden="true"
-              className="about-hero-lines"
-              fill="none"
-              viewBox="0 0 520 470"
-            >
-              <path d="M260 235 105 93M260 235 415 93M260 235 105 377M260 235 415 377" />
-              <circle cx="260" cy="235" r="152" />
-            </svg>
-            <div className="about-hero-center">
-              <span className="about-center-icon">
-                <Sparkles aria-hidden="true" size={21} />
-              </span>
-              <strong>InteractUp</strong>
-              <small>potential, connected</small>
-            </div>
-            {heroIdeas.map(({ className, icon: Icon, label }) => (
-              <div className={`about-idea ${className}`} key={label}>
-                <span>
-                  <Icon aria-hidden="true" size={17} strokeWidth={1.8} />
-                </span>
-                {label}
-              </div>
-            ))}
-            <span aria-hidden="true" className="about-art-dot dot-a" />
-            <span aria-hidden="true" className="about-art-dot dot-b" />
-            <span aria-hidden="true" className="about-art-dot dot-c" />
-          </div>
+          <EditorialPhoto
+            className="about-hero-photo"
+            image={visualStories.about}
+            priority
+          />
         </Reveal>
       </div>
       <div aria-hidden="true" className="about-hero-baseline">

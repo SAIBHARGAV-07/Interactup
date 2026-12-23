@@ -3,12 +3,13 @@ import {
   ArrowRight,
   CheckCircle2,
   Copy,
-  Mail,
   MessageCircle,
 } from 'lucide-react'
 import ButtonLink from '../components/common/ButtonLink.jsx'
+import EditorialPhoto from '../components/common/EditorialPhoto.jsx'
 import Reveal from '../components/common/Reveal.jsx'
 import usePageMetadata from '../hooks/usePageMetadata.js'
+import { visualStories } from '../data/photography.js'
 import './EngagementPages.css'
 
 const enquiryTypes = [
@@ -116,13 +117,13 @@ function ContactPage() {
               <p>Tell us what brings you here. We’ll make the next step clear.</p>
             </div>
           </Reveal>
-          <div aria-hidden="true" className="contact-hero-art">
-            <span className="contact-art-ring ring-one" />
-            <span className="contact-art-ring ring-two" />
-            <span className="contact-art-ring ring-three" />
-            <span className="contact-art-center"><Mail size={28} /></span>
-            <span className="contact-art-caption">IDEAS BEGIN WITH A HELLO</span>
-          </div>
+          <Reveal className="contact-hero-art">
+            <EditorialPhoto
+              className="contact-hero-photo"
+              image={visualStories.contact}
+              priority
+            />
+          </Reveal>
         </div>
       </section>
 

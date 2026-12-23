@@ -8,8 +8,10 @@ import {
   UsersRound,
 } from 'lucide-react'
 import ButtonLink from '../components/common/ButtonLink.jsx'
+import EditorialPhoto from '../components/common/EditorialPhoto.jsx'
 import Reveal from '../components/common/Reveal.jsx'
 import usePageMetadata from '../hooks/usePageMetadata.js'
+import { visualStories } from '../data/photography.js'
 import './EngagementPages.css'
 
 const collegeBenefits = [
@@ -61,15 +63,13 @@ function CollegesPage() {
               </a>
             </div>
           </Reveal>
-          <div aria-hidden="true" className="colleges-hero-art">
-            <div className="college-art-sheet sheet-one" />
-            <div className="college-art-sheet sheet-two" />
-            <div className="college-art-sheet sheet-three">
-              <GraduationCap size={42} />
-              <span>LEARN / LEAD / CREATE</span>
-            </div>
-            <span className="college-art-orbit" />
-          </div>
+          <Reveal className="colleges-hero-art">
+            <EditorialPhoto
+              className="colleges-hero-photo"
+              image={visualStories.colleges}
+              priority
+            />
+          </Reveal>
         </div>
       </section>
 

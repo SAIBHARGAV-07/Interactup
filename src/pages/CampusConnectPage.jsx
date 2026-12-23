@@ -3,13 +3,14 @@ import {
   BookOpen,
   GraduationCap,
   Lightbulb,
-  Network,
   UsersRound,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import ButtonLink from '../components/common/ButtonLink.jsx'
+import EditorialPhoto from '../components/common/EditorialPhoto.jsx'
 import Reveal from '../components/common/Reveal.jsx'
 import usePageMetadata from '../hooks/usePageMetadata.js'
+import { visualStories } from '../data/photography.js'
 import './EngagementPages.css'
 
 const campusWays = [
@@ -75,13 +76,13 @@ function CampusConnectPage() {
               </a>
             </div>
           </Reveal>
-          <div aria-hidden="true" className="campus-hero-art">
-            <div className="campus-art-center"><GraduationCap size={38} /></div>
-            <span className="campus-node campus-node-one"><UsersRound size={20} /></span>
-            <span className="campus-node campus-node-two"><Lightbulb size={20} /></span>
-            <span className="campus-node campus-node-three"><Network size={20} /></span>
-            <span className="campus-art-note">A CAMPUS, CONNECTED BY IDEAS</span>
-          </div>
+          <Reveal className="campus-hero-art">
+            <EditorialPhoto
+              className="campus-hero-photo"
+              image={visualStories.campus}
+              priority
+            />
+          </Reveal>
         </div>
       </section>
 

@@ -1,5 +1,7 @@
 import Reveal from '../common/Reveal.jsx'
 import { communityHighlights } from '../../data/communityContent.js'
+import EditorialPhoto from '../common/EditorialPhoto.jsx'
+import { visualStories } from '../../data/photography.js'
 
 function CommunityHighlights() {
   return (
@@ -18,29 +20,23 @@ function CommunityHighlights() {
             <span>we could make possible.</span>
           </h2>
           <p>
-            These original illustrations explore the kinds of connection
-            InteractUp encourages. They are concepts, not event recaps or
-            portraits of real members.
+            These illustrative photographs explore the kinds of connection
+            InteractUp encourages. They are conceptual scenes, not event
+            recaps or portraits of InteractUp members.
           </p>
         </Reveal>
         <div className="community-highlight-grid">
           {communityHighlights.map(
-            ({ description, icon: Icon, label, number, title, visual }, index) => (
+            ({ description, label, number, photo, title }, index) => (
               <Reveal
-                className={`community-highlight-card highlight-${visual}`}
+                className={`community-highlight-card highlight-${number}`}
                 delay={index * 0.07}
                 key={number}
               >
-                <div aria-hidden="true" className="highlight-visual">
-                  <span className="highlight-orbit highlight-orbit-one" />
-                  <span className="highlight-orbit highlight-orbit-two" />
-                  <span className="highlight-visual-core">
-                    <Icon size={24} strokeWidth={1.6} />
-                  </span>
-                  <span className="highlight-visual-dot dot-one" />
-                  <span className="highlight-visual-dot dot-two" />
-                  <span className="highlight-visual-dot dot-three" />
-                </div>
+                <EditorialPhoto
+                  className="community-highlight-photo"
+                  image={visualStories[photo]}
+                />
                 <div className="highlight-content">
                   <div className="highlight-label-row">
                     <span className="highlight-number">{number}</span>
@@ -48,7 +44,7 @@ function CommunityHighlights() {
                   </div>
                   <h3>{title}</h3>
                   <p>{description}</p>
-                  <span className="concept-label">CONCEPTUAL ILLUSTRATION</span>
+                  <span className="concept-label">ILLUSTRATIVE SCENE · NOT AN EVENT</span>
                 </div>
               </Reveal>
             ),

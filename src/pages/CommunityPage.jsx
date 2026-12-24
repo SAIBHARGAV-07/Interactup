@@ -11,7 +11,7 @@ import './CommunityPage.css'
 function CommunityPage() {
   usePageMetadata(
     'Community | InteractUp',
-    'Discover ways for students and young professionals to connect, learn, lead, and collaborate through InteractUp.',
+    'Explore the student, working professional, and founder community positioning and pathways described on InteractUp’s official website.',
   )
 
   return (
@@ -22,6 +22,15 @@ function CommunityPage() {
       <ParticipationPaths />
       <CommunityJourney />
       <CommunityHighlights />
+      <section className="community-archive-callout">
+        <div className="container community-archive-callout-inner">
+          <div>
+            <p className="community-section-index">COMMUNITY LIVE ARCHIVE · CONCEPT</p>
+            <h2>Explore the archive preview.</h2>
+            <p>Browse illustrative scenes by speaking, debate, workshop, or meetup theme. No verified event records are connected.</p>
+          </div>
+        </div>
+      </section>
       <CommunityCTA />
     </div>
   )

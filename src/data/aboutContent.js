@@ -1,111 +1,113 @@
 import {
+  Brain,
   BriefcaseBusiness,
-  Compass,
+  ClipboardCheck,
   GraduationCap,
-  Lightbulb,
+  Globe,
+  Handshake,
+  Mic,
+  MessageCircle,
   Network,
   Rocket,
-  Sparkles,
-  Target,
   Trophy,
   UsersRound,
 } from 'lucide-react'
 
 export const coreValues = [
   {
-    icon: Sparkles,
-    title: 'Empowerment',
+    icon: Mic,
+    title: 'Public speaking',
     description:
-      'Make room for young people to shape their own direction and take part with confidence.',
+      'Speaking practice, fluency sessions, and impromptu expression are described across the official ecosystem.',
   },
   {
-    icon: Compass,
+    icon: MessageCircle,
+    title: 'Debate',
+    description:
+      'Debate and peer discussion are named as ways to practice communication and exchange perspectives.',
+  },
+  {
+    icon: Trophy,
     title: 'Leadership',
     description:
-      'Practice listening, taking initiative, and helping others move forward.',
+      'Leadership development appears in the official site’s community and campus descriptions.',
   },
   {
-    icon: Lightbulb,
-    title: 'Innovation',
+    icon: ClipboardCheck,
+    title: 'Live projects',
     description:
-      'Stay curious, explore new approaches, and give thoughtful ideas space to grow.',
+      'Field audits, research, campus activation, and corporate collaboration are listed as project themes.',
   },
   {
-    icon: Network,
-    title: 'Collaboration',
+    icon: Brain,
+    title: 'Peer learning',
     description:
-      'Bring different perspectives together to make stronger things possible.',
+      'Mind Nutrients and related ecosystems are described around shared learning and practical topics.',
   },
   {
-    icon: UsersRound,
-    title: 'Inclusivity',
+    icon: Globe,
+    title: 'Global exchange',
     description:
-      'Value diverse backgrounds, voices, and lived experiences in every conversation.',
-  },
-  {
-    icon: Target,
-    title: 'Opportunity',
-    description:
-      'Make pathways to learning, experience, and connection easier to discover.',
+      'InteractUp International is described around youth dialogue and cross-border exchange.',
   },
 ]
 
 export const ecosystemParticipants = [
   {
     icon: UsersRound,
-    title: 'Students & young professionals',
-    note: 'Bring questions, ideas, and ambition.',
+    title: 'Students, professionals & founders',
+    note: 'Audiences named by the official site.',
     className: 'ecosystem-students',
   },
   {
     icon: GraduationCap,
-    title: 'Colleges & institutions',
-    note: 'Connect learning with participation.',
+    title: 'Colleges & universities',
+    note: 'College chapter partnership pathway.',
     className: 'ecosystem-institutions',
   },
   {
     icon: BriefcaseBusiness,
-    title: 'Companies, brands & partners',
-    note: 'Open perspectives and possibilities.',
+    title: 'Brands & corporate partners',
+    note: 'Collaboration themes described by InteractUp.',
     className: 'ecosystem-partners',
   },
   {
     icon: Network,
-    title: 'Communities & event participants',
-    note: 'Share experiences and build connection.',
+    title: 'Global community',
+    note: 'A global community is part of the public positioning.',
     className: 'ecosystem-communities',
   },
 ]
 
 export const encouragedExperiences = [
   {
-    icon: Trophy,
-    title: 'Competitions',
-    description: 'Challenge ideas and put emerging skills into practice.',
+    icon: Mic,
+    title: 'Speaking practice',
+    description: 'The official site describes fluency, impromptu speaking, and speaking competitions.',
+  },
+  {
+    icon: MessageCircle,
+    title: 'Debate',
+    description: 'Debates and discussion are named as part of communication practice.',
+  },
+  {
+    icon: ClipboardCheck,
+    title: 'Live projects',
+    description: 'Audit, research, campus, and corporate collaboration tracks are described.',
+  },
+  {
+    icon: GraduationCap,
+    title: 'College chapters',
+    description: 'Campus competitions, research, projects, internships, and immersion are listed.',
   },
   {
     icon: Rocket,
-    title: 'Entrepreneurship',
-    description: 'Explore how an early idea might become something useful.',
+    title: 'Startups & builders',
+    description: 'Founder and builder communities are included in the official ecosystem.',
   },
   {
-    icon: Compass,
-    title: 'Leadership development',
-    description: 'Build the confidence to take initiative and include others.',
-  },
-  {
-    icon: UsersRound,
-    title: 'Networking',
-    description: 'Meet people with different experiences and points of view.',
-  },
-  {
-    icon: Lightbulb,
-    title: 'Innovation',
-    description: 'Question assumptions and consider new ways forward.',
-  },
-  {
-    icon: Network,
-    title: 'Youth collaboration',
-    description: 'Learn together and make space for shared ideas.',
+    icon: Handshake,
+    title: 'Global exchange',
+    description: 'InteractUp International is described around dialogue and cross-border exchange.',
   },
 ]

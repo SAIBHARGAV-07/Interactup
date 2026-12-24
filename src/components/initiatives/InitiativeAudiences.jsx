@@ -1,5 +1,3 @@
-import { ArrowUpRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
 import Reveal from '../common/Reveal.jsx'
 import { initiativeAudiences } from '../../data/initiativesContent.js'
 
@@ -12,22 +10,22 @@ function InitiativeAudiences() {
       <div className="container">
         <Reveal className="initiative-audiences-heading">
           <div>
-            <p className="initiative-section-index">04 / WHO CAN TAKE PART?</p>
+            <p className="initiative-section-index">03 / AUDIENCES NAMED BY INTERACTUP</p>
             <h2 id="initiative-audiences-title">
-              Different roles.
+              A community across
               <br />
-              <span>Shared possibility.</span>
+              <span>sectors and stages.</span>
             </h2>
           </div>
           <p>
-            People and institutions can each bring a perspective, a question,
-            or a way to support young people’s ideas.
+            These audience descriptions reflect the official website; they do
+            not confirm active membership or currently available programs.
           </p>
         </Reveal>
 
         <ul className="initiative-audience-grid">
           {initiativeAudiences.map(
-            ({ description, eyebrow, icon: Icon, linkLabel, title, to }, index) => (
+            ({ description, eyebrow, icon: Icon, title }, index) => (
               <li key={title}>
                 <Reveal
                   className="initiative-audience-card"
@@ -40,23 +38,12 @@ function InitiativeAudiences() {
                   <p className="initiative-audience-eyebrow">{eyebrow}</p>
                   <h3>{title}</h3>
                   <p className="initiative-audience-description">{description}</p>
-                  <Link to={to}>
-                    {linkLabel}
-                    <ArrowUpRight aria-hidden="true" size={16} />
-                  </Link>
                 </Reveal>
               </li>
             ),
           )}
         </ul>
 
-        <div className="initiative-audience-opportunity">
-          <p>Looking for a place to begin?</p>
-          <Link to="/opportunities">
-            Explore opportunities
-            <ArrowUpRight aria-hidden="true" size={17} />
-          </Link>
-        </div>
       </div>
     </section>
   )

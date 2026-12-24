@@ -1,22 +1,100 @@
-import { useEffect, useState } from 'react'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
-import { NavLink, Link } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import {
+  Archive,
+  Briefcase,
+  Building2,
+  Crown,
+  GraduationCap,
+  Home,
+  Info,
+  Mail,
+  Menu,
+  Mic,
+  Network,
+  Rocket,
+  Shield,
+  Sparkles,
+  Trophy,
+  Users,
+  UserRound,
+  X,
+} from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
+import BrandLogo from '../common/BrandLogo.jsx'
 
-const primaryLinks = [
-  { to: '/about', label: 'About' },
-  { to: '/opportunities', label: 'Opportunities' },
-  { to: '/initiatives', label: 'Initiatives' },
-  { to: '/community', label: 'Community' },
+const linkGroups = [
+  {
+    label: 'The community',
+    links: [
+      { to: '/', label: 'Home', icon: Home },
+      { to: '/about', label: 'About InteractUp', icon: Info },
+      { to: '/community', label: 'Community', icon: Users },
+      { to: '/community-archive', label: 'Live Archive preview', icon: Archive },
+    ],
+  },
+  {
+    label: 'Explore & practice',
+    links: [
+      { to: '/initiatives', label: 'Ecosystems', icon: Network },
+      { to: '/live-projects', label: 'Live Projects', icon: Briefcase },
+      { to: '/journey', label: 'Find Your Circle', icon: Sparkles },
+      { to: '/speakup', label: 'Speaking practice', icon: Mic },
+      { to: '/streak-arena', label: 'Streak Arena demo', icon: Trophy },
+    ],
+  },
+  {
+    label: 'Build & partner',
+    links: [
+      { to: '/builder-lab', label: 'Startup Launchpad', icon: Rocket },
+      { to: '/portfolio-builder', label: 'LinkedIn Portfolio Builder', icon: Network },
+      { to: '/campus-connect', label: 'Campus Connect', icon: GraduationCap },
+      { to: '/colleges', label: 'For Colleges', icon: Building2 },
+      { to: '/brands', label: 'For Brands', icon: Sparkles },
+    ],
+  },
+  {
+    label: 'Leadership & access',
+    links: [
+      { to: '/leadership', label: 'Leadership', icon: Crown },
+      { to: '/member-portal', label: 'Member Portal', icon: UserRound },
+      { to: '/admin-console', label: 'Admin Console', icon: Shield },
+      { to: '/contact', label: 'Contact', icon: Mail },
+    ],
+  },
 ]
 
 function GlobalNav() {
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [openLocationKey, setOpenLocationKey] = useState(null)
+  const location = useLocation()
+  const menuOpen = openLocationKey === location.key
+  const menuButtonRef = useRef(null)
+  const firstLinkRef = useRef(null)
+  const wasOpen = useRef(false)
+
+  useEffect(() => {
+    const appMain = document.querySelector('.app-main-column')
+    if (menuOpen) {
+      document.body.style.overflow = 'hidden'
+      appMain?.setAttribute('inert', '')
+      firstLinkRef.current?.focus()
+    } else {
+      document.body.style.overflow = ''
+      appMain?.removeAttribute('inert')
+      if (wasOpen.current) menuButtonRef.current?.focus()
+    }
+    wasOpen.current = menuOpen
+
+    return () => {
+      document.body.style.overflow = ''
+      appMain?.removeAttribute('inert')
+    }
+  }, [menuOpen])
 
   useEffect(() => {
     if (!menuOpen) return undefined
 
     function closeOnEscape(event) {
-      if (event.key === 'Escape') setMenuOpen(false)
+      if (event.key === 'Escape') setOpenLocationKey(null)
     }
 
     window.addEventListener('keydown', closeOnEscape)
@@ -24,132 +102,84 @@ function GlobalNav() {
   }, [menuOpen])
 
   function closeMenu() {
-    setMenuOpen(false)
+    setOpenLocationKey(null)
   }
 
   return (
-    <header className="site-header">
-      <div className="nav-shell container">
-        <Link
-          aria-label="InteractUp home"
-          className="wordmark"
-          to="/"
-          onClick={() => setMenuOpen(false)}
+    <>
+      <div className="mobile-topbar">
+        <button
+          aria-controls="primary-sidebar"
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          className="mobile-menu-toggle"
+          onClick={() => setOpenLocationKey(menuOpen ? null : location.key)}
+          ref={menuButtonRef}
+          type="button"
         >
-          <span className="wordmark-symbol" aria-hidden="true">
-            i
+          {menuOpen ? <X aria-hidden="true" size={21} /> : <Menu aria-hidden="true" size={21} />}
+          <span>{menuOpen ? 'Close' : 'Menu'}</span>
+        </button>
+        <Link aria-label="InteractUp home" className="mobile-wordmark" to="/" onClick={closeMenu}>
+          Interact<span>Up</span>
+        </Link>
+      </div>
+
+      <button
+        aria-label="Close navigation menu"
+        className="sidebar-backdrop"
+        hidden={!menuOpen}
+        onClick={closeMenu}
+        tabIndex={menuOpen ? 0 : -1}
+        type="button"
+      />
+
+      <aside
+        className={`site-header${menuOpen ? ' is-open' : ''}`}
+        id="primary-sidebar"
+      >
+        <Link aria-label="InteractUp home" className="sidebar-brand" to="/" onClick={closeMenu}>
+          <span aria-hidden="true" className="sidebar-brand-mark">
+            <BrandLogo size={26} />
           </span>
-          <span>interact<span className="wordmark-up">up</span></span>
+          <span className="sidebar-brand-copy">
+            <strong>INTERACTUP</strong>
+            <small>Speak · Build · Belong</small>
+          </span>
         </Link>
 
-        <nav aria-label="Main navigation" className="desktop-nav">
-          {primaryLinks.map((link) => (
-            <NavLink
-              className={({ isActive }) =>
-                `nav-link${isActive ? ' is-active' : ''}`
-              }
-              key={link.to}
-              to={link.to}
-            >
-              {link.label}
-            </NavLink>
+        <div className="sidebar-edition">A GLOBAL STUDENT COMMUNITY</div>
+
+        <nav aria-label="Primary navigation" className="sidebar-navigation">
+          {linkGroups.map((group, groupIndex) => (
+            <section className="sidebar-link-group" key={group.label}>
+              <h2>{group.label}</h2>
+              {group.links.map(({ to, label, icon: Icon }, linkIndex) => {
+                const isProjectsAlias = to === '/live-projects' && location.pathname === '/opportunities'
+                const isActive = location.pathname === to || isProjectsAlias
+
+                return (
+                  <Link
+                    aria-current={isActive ? 'page' : undefined}
+                    aria-label={label}
+                    className={`sidebar-link${isActive ? ' is-active' : ''}`}
+                    key={to}
+                    onClick={closeMenu}
+                    ref={groupIndex === 0 && linkIndex === 0 ? firstLinkRef : undefined}
+                    to={to}
+                  >
+                    <Icon aria-hidden="true" size={17} strokeWidth={1.7} />
+                    <span>{label}</span>
+                  </Link>
+                )
+              })}
+            </section>
           ))}
         </nav>
 
-        <Link className="nav-cta" to="/opportunities">
-          <span>Explore opportunities</span>
-          <ArrowUpRight aria-hidden="true" size={16} />
-        </Link>
-
-        <button
-          aria-controls="mobile-navigation"
-          aria-expanded={menuOpen}
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="menu-toggle"
-          onClick={() => setMenuOpen((open) => !open)}
-          type="button"
-        >
-          {menuOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
-      </div>
-
-      <nav
-        aria-label="Mobile navigation"
-        className={`mobile-nav${menuOpen ? ' is-open' : ''}`}
-        id="mobile-navigation"
-        hidden={!menuOpen}
-      >
-        {primaryLinks.map((link) => (
-          <NavLink
-            className={({ isActive }) =>
-              `mobile-nav-link${isActive ? ' is-active' : ''}`
-            }
-            key={link.to}
-            onClick={closeMenu}
-            to={link.to}
-          >
-            {link.label}
-          </NavLink>
-        ))}
-        <NavLink
-          className={({ isActive }) =>
-            `mobile-nav-link${isActive ? ' is-active' : ''}`
-          }
-          onClick={closeMenu}
-          to="/journey"
-        >
-          Find Your Path
-        </NavLink>
-        <NavLink
-          className={({ isActive }) =>
-            `mobile-nav-link${isActive ? ' is-active' : ''}`
-          }
-          onClick={closeMenu}
-          to="/speakup"
-        >
-          SpeakUp Studio
-        </NavLink>
-        <NavLink
-          className={({ isActive }) =>
-            `mobile-nav-link${isActive ? ' is-active' : ''}`
-          }
-          onClick={closeMenu}
-          to="/campus-connect"
-        >
-          Campus Connect
-        </NavLink>
-        <NavLink
-          className={({ isActive }) =>
-            `mobile-nav-link${isActive ? ' is-active' : ''}`
-          }
-          onClick={closeMenu}
-          to="/colleges"
-        >
-          For Colleges
-        </NavLink>
-        <NavLink
-          className={({ isActive }) =>
-            `mobile-nav-link${isActive ? ' is-active' : ''}`
-          }
-          onClick={closeMenu}
-          to="/brands"
-        >
-          For Brands
-        </NavLink>
-        <NavLink
-          className={({ isActive }) =>
-            `mobile-nav-link${isActive ? ' is-active' : ''}`
-          }
-          onClick={closeMenu}
-          to="/contact"
-        >
-          Contact
-        </NavLink>
-        <Link className="mobile-nav-cta" onClick={closeMenu} to="/opportunities">
-          Explore opportunities <ArrowUpRight aria-hidden="true" size={16} />
-        </Link>
-      </nav>
-    </header>
+        <div className="sidebar-footnote">Explore the community at your own pace.</div>
+      </aside>
+    </>
   )
 }
 

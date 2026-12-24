@@ -12,11 +12,11 @@ function OpportunityCategories({
     >
       <div className="container">
         <Reveal>
-          <p className="opportunity-section-index">01 / START WITH AN INTEREST</p>
-          <h2 id="opportunity-categories-title">Explore by category</h2>
+          <p className="opportunity-section-index">01 / PATHWAY TYPES</p>
+          <h2 id="opportunity-categories-title">Browse by pathway</h2>
         </Reveal>
         <div
-          aria-label="Opportunity categories"
+          aria-label="Pathway categories"
           className="category-controls"
           role="group"
         >

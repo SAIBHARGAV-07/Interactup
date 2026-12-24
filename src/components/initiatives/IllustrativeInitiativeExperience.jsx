@@ -10,7 +10,7 @@ function IllustrativeInitiativeExperience() {
       <div className="container illustrative-initiative-layout">
         <Reveal className="illustrative-initiative-intro">
           <p className="initiative-section-index">
-            05 / AN IDEA IN MOTION
+            05 / A CONCEPTUAL EXAMPLE
           </p>
           <h2 id="illustrative-initiative-title">
             From a question
@@ -18,8 +18,8 @@ function IllustrativeInitiativeExperience() {
             to a shared effort.
           </h2>
           <p>
-            An initiative can create room for people to connect knowledge and
-            explore possible responses together.
+            This visual sequence offers a generic example of how collaboration
+            could be imagined; it is not an official InteractUp program.
           </p>
           <p className="illustrative-initiative-disclaimer">
             Illustrative journey only—not a real case study or a claimed

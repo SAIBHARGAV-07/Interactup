@@ -3,26 +3,24 @@ import InitiativeAudiences from '../components/initiatives/InitiativeAudiences.j
 import InitiativePhilosophy from '../components/initiatives/InitiativePhilosophy.jsx'
 import InitiativeProgression from '../components/initiatives/InitiativeProgression.jsx'
 import InitiativeThemes from '../components/initiatives/InitiativeThemes.jsx'
-import InitiativesCTA from '../components/initiatives/InitiativesCTA.jsx'
 import InitiativesHero from '../components/initiatives/InitiativesHero.jsx'
 import IllustrativeInitiativeExperience from '../components/initiatives/IllustrativeInitiativeExperience.jsx'
 import './InitiativesPage.css'
 
 function InitiativesPage() {
   usePageMetadata(
-    'Initiatives | InteractUp',
-    'Explore InteractUp’s initiative themes across youth leadership, innovation, entrepreneurship, and collaboration.',
+    'Ecosystems | InteractUp',
+    'Explore the 13 ecosystems named on InteractUp’s official website, from speaking and peer learning to live projects and international exchange.',
   )
 
   return (
     <div className="initiatives-page">
       <InitiativesHero />
-      <InitiativePhilosophy />
       <InitiativeThemes />
-      <InitiativeProgression />
+      <InitiativePhilosophy />
       <InitiativeAudiences />
+      <InitiativeProgression />
       <IllustrativeInitiativeExperience />
-      <InitiativesCTA />
     </div>
   )
 }

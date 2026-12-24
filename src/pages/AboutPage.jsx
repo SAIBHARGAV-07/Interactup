@@ -1,5 +1,4 @@
 import usePageMetadata from '../hooks/usePageMetadata.js'
-import AboutCTA from '../components/about/AboutCTA.jsx'
 import AboutHero from '../components/about/AboutHero.jsx'
 import CoreValues from '../components/about/CoreValues.jsx'
 import EcosystemSection from '../components/about/EcosystemSection.jsx'
@@ -11,8 +10,8 @@ import './AboutPage.css'
 
 function AboutPage() {
   usePageMetadata(
-    'About InteractUp | Youth Empowerment',
-    'Learn about InteractUp’s mission, values, and approach to connecting young people with opportunity.',
+    'About InteractUp | Speaking, Debate & Leadership',
+    'Learn how the official InteractUp website describes its public speaking, debate, leadership, and community ecosystem.',
   )
 
   return (
@@ -24,7 +23,6 @@ function AboutPage() {
       <CoreValues />
       <EcosystemSection />
       <EncouragedExperiences />
-      <AboutCTA />
     </div>
   )
 }

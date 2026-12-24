@@ -13,14 +13,15 @@ function CommunityAudiences() {
           <div>
             <p className="community-section-index">01 / WHO IT’S FOR</p>
             <h2 id="community-audiences-title">
-              Different starting points.
+              Students, professionals,
               <br />
-              <span>A shared sense of possibility.</span>
+              <span>founders, and builders.</span>
             </h2>
           </div>
           <p>
-            Community begins with people bringing their interests, questions,
-            and perspectives into the same conversation.
+            These audiences are named in the official InteractUp positioning.
+            Descriptions here summarize that positioning; they do not imply
+            current membership or program availability.
           </p>
         </Reveal>
         <div className="community-audience-grid">

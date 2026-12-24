@@ -1,61 +1,42 @@
 import {
   ArrowRight,
-  BookOpen,
-  GraduationCap,
-  Lightbulb,
-  UsersRound,
 } from 'lucide-react'
-import { Link } from 'react-router-dom'
 import ButtonLink from '../components/common/ButtonLink.jsx'
 import EditorialPhoto from '../components/common/EditorialPhoto.jsx'
 import Reveal from '../components/common/Reveal.jsx'
 import usePageMetadata from '../hooks/usePageMetadata.js'
 import { visualStories } from '../data/photography.js'
+import {
+  collegeChapterBenefits,
+  officialLinks,
+} from '../data/officialContent.js'
 import './EngagementPages.css'
 
-const campusWays = [
-  {
-    icon: UsersRound,
-    title: 'Bring people together',
-    description: 'Create space for students to exchange perspectives and find shared interests.',
-  },
-  {
-    icon: Lightbulb,
-    title: 'Explore ideas',
-    description: 'Introduce students to themes in innovation, entrepreneurship, and problem-solving.',
-  },
-  {
-    icon: BookOpen,
-    title: 'Share learning',
-    description: 'Connect campus conversations with opportunities to learn, lead, and collaborate.',
-  },
-]
-
 const campusSteps = [
-  'Share a little about your campus or student community.',
-  'Tell us what kinds of opportunities or collaboration interest you.',
-  'Start a conversation with the InteractUp team through the contact page.',
+  'Review the six partnership areas described on this page.',
+  'Confirm current availability, terms, and requirements through an official channel.',
+  'Use the contact page to prepare a draft, or contact InteractUp through its official WhatsApp link.',
 ]
 
 const campusFaqs = [
   {
-    question: 'Is Campus Connect a confirmed ambassador recruitment program?',
-    answer: 'No. The campus representative idea is an engagement pathway to explore, not a confirmed recruitment opening or formal program.',
+    question: 'Are campus chapters currently open?',
+    answer: 'This reimagined website cannot confirm current openings, schedules, or chapter requirements. Check with InteractUp through an official channel.',
   },
   {
     question: 'Does my college need to be an existing partner?',
-    answer: 'No partner list or existing campus participation is being claimed here. Use the contact page to express interest and begin a conversation.',
+    answer: 'This project does not verify participating colleges or current partnerships. Confirm any relationship directly with InteractUp.',
   },
   {
     question: 'What should I include when I get in touch?',
-    answer: 'A short introduction, your connection to the campus community, and the kind of student engagement you would like to explore are helpful starting points.',
+    answer: 'The contact page prepares a copyable enquiry summary only; it does not send a message. You can also use the verified official WhatsApp contact link.',
   },
 ]
 
 function CampusConnectPage() {
   usePageMetadata(
     'Campus Connect | InteractUp',
-    'Explore ways campus communities can connect with InteractUp around shared learning, participation, and youth opportunities.',
+    'Explore the six college chapter partnership areas described on InteractUp’s official website. Current availability is not verified here.',
   )
 
   return (
@@ -64,13 +45,13 @@ function CampusConnectPage() {
         <div className="container campus-hero-grid">
           <Reveal className="eng-hero-copy">
             <p className="eng-eyebrow"><span /> CAMPUS CONNECT</p>
-            <h1 id="campus-title">Bring opportunities closer to campus.</h1>
+            <h1 id="campus-title">Explore the college chapter partnership.</h1>
             <p className="eng-hero-lede">
-              A starting point for colleges and student communities to explore
-              shared learning, meaningful participation, and new connections.
+              InteractUp’s official website describes campus competitions,
+              research and development, live projects, internships,
+              international delegation exposure, and campus immersion.
             </p>
             <div className="eng-hero-actions">
-              <ButtonLink to="/contact">Express interest</ButtonLink>
               <a className="eng-text-link" href="#campus-ways">
                 See how it could work <ArrowRight aria-hidden="true" size={17} />
               </a>
@@ -90,13 +71,12 @@ function CampusConnectPage() {
         <div className="container campus-why-grid">
           <Reveal>
             <p className="eng-section-index">01 / WHY CAMPUS CONNECT</p>
-            <h2 id="campus-why-title">Make the next possibility easier to find.</h2>
+            <h2 id="campus-why-title">Six areas, subject to official confirmation.</h2>
           </Reveal>
           <p>
-            Students already bring questions, interests, and ambition to
-            campus. Campus Connect is a way to explore how those ideas can meet
-            relevant opportunities and supportive communities—without
-            promising outcomes or assuming a one-size-fits-all model.
+            The areas below summarize descriptions published by the official
+            website. This project does not confirm active chapters, participating
+            colleges, internships, projects, or other current openings.
           </p>
         </div>
       </section>
@@ -105,13 +85,13 @@ function CampusConnectPage() {
         <div className="container">
           <div className="eng-section-heading">
             <div>
-              <p className="eng-section-index">02 / WAYS TO PARTICIPATE</p>
-              <h2 id="campus-ways-title">Start with what your community needs.</h2>
+              <p className="eng-section-index">02 / COLLEGE PARTNERSHIP AREAS</p>
+              <h2 id="campus-ways-title">What the official site describes.</h2>
             </div>
-            <p>Flexible pathways can start with one conversation and grow from shared interests.</p>
+            <p>Verify details and availability directly with InteractUp before making plans.</p>
           </div>
           <div className="campus-ways-grid">
-            {campusWays.map(({ icon: Icon, title, description }, index) => (
+            {collegeChapterBenefits.map(({ icon: Icon, title, description }, index) => (
               <Reveal className="campus-way" delay={index * 0.06} key={title}>
                 <span className="campus-way-icon"><Icon aria-hidden="true" size={23} /></span>
                 <span className="campus-way-index">0{index + 1}</span>
@@ -130,15 +110,14 @@ function CampusConnectPage() {
             <span className="campus-rep-caption">A CONNECTION POINT</span>
           </div>
           <Reveal className="campus-representative-copy">
-            <p className="eng-section-index">03 / A CAMPUS REPRESENTATIVE</p>
-            <h2 id="campus-representative-title">A connector can help ideas travel.</h2>
+            <p className="eng-section-index">03 / CAMPUS CHAPTER CONCEPT</p>
+            <h2 id="campus-representative-title">A local point of connection.</h2>
             <p>
-              A student or campus representative could help share relevant
-              information, bring interested peers together, and surface local
-              perspectives. This is an engagement concept—not a confirmed
-              ambassador program, role, or recruitment opening.
+              This editorial concept illustrates how a campus community might
+              connect with the areas above. It is not a confirmed representative
+              role, ambassador program, or recruitment opening.
             </p>
-            <ButtonLink to="/contact">Talk with us</ButtonLink>
+            <ButtonLink to="/contact">Prepare an enquiry draft</ButtonLink>
           </Reveal>
         </div>
       </section>
@@ -146,9 +125,16 @@ function CampusConnectPage() {
       <section aria-labelledby="campus-steps-title" className="campus-steps-section">
         <div className="container campus-steps-grid">
           <div>
-            <p className="eng-section-index">04 / EXPRESS INTEREST</p>
-            <h2 id="campus-steps-title">A conversation can be the first step.</h2>
-            <ButtonLink to="/contact">Start an enquiry</ButtonLink>
+            <p className="eng-section-index">04 / VERIFY BEFORE PARTICIPATING</p>
+            <h2 id="campus-steps-title">Use official channels for current details.</h2>
+            <a
+              className="button-link"
+              href={officialLinks.whatsappContact}
+              rel="noreferrer"
+              target="_blank"
+            >
+              Contact via WhatsApp
+            </a>
           </div>
           <ol className="campus-steps">
             {campusSteps.map((step, index) => (
@@ -178,19 +164,6 @@ function CampusConnectPage() {
         </div>
       </section>
 
-      <section className="eng-closing-band">
-        <div className="container eng-closing-content">
-          <GraduationCap aria-hidden="true" size={28} />
-          <div>
-            <p className="eng-eyebrow">LET'S EXPLORE WHAT'S POSSIBLE</p>
-            <h2>Bring your campus into the conversation.</h2>
-          </div>
-          <div className="eng-closing-actions">
-            <ButtonLink to="/contact">Contact InteractUp</ButtonLink>
-            <Link className="eng-inverse-link" to="/colleges">For colleges <ArrowRight aria-hidden="true" size={16} /></Link>
-          </div>
-        </div>
-      </section>
     </div>
   )
 }

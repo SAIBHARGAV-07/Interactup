@@ -11,20 +11,16 @@ function OpportunityCTA() {
         </span>
         <p className="opportunity-section-index">KEEP EXPLORING</p>
         <h2 id="opportunity-cta-title">
-          Your path is yours
+          Practice your voice
           <br />
-          <span>to discover.</span>
+          <span>while you explore.</span>
         </h2>
         <p className="opportunity-cta-description">
-          Find a direction that feels right or connect with people who are
-          exploring what comes next, too.
+          Try a local speaking prompt to practice shaping and sharing an idea.
         </p>
         <div className="opportunity-cta-actions">
-          <Link className="button-link" to="/journey">
-            Discover your path <ArrowUpRight aria-hidden="true" size={17} />
-          </Link>
-          <Link className="opportunity-cta-secondary" to="/community">
-            Connect with the community
+          <Link className="opportunity-cta-secondary" to="/speakup">
+            Practice speaking in SpeakUp
             <ArrowUpRight aria-hidden="true" size={17} />
           </Link>
         </div>

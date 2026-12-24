@@ -25,7 +25,7 @@ function VisionStatement() {
             >
               <path d="M200 160 85 65M200 160 315 65M200 160 200 288" />
             </svg>
-            <div className="vision-center">IMPACT</div>
+            <div className="vision-center">INTERACTUP</div>
             <span className="vision-node vision-node-talent">
               <UsersRound aria-hidden="true" size={19} />
             </span>
@@ -37,24 +37,23 @@ function VisionStatement() {
             </span>
           </div>
           <div aria-hidden="true" className="vision-legend">
-            <span>Talent</span>
-            <span>Ideas</span>
-            <span>Institutions</span>
+            <span>Speak</span>
+            <span>Debate</span>
+            <span>Connect</span>
           </div>
         </Reveal>
         <Reveal className="vision-copy" delay={0.1}>
           <p className="about-section-index about-index-light">
-            03 / OUR VISION
+            03 / OFFICIAL POSITIONING
           </p>
-          <p className="about-kicker">The future we want to help shape</p>
+          <p className="about-kicker">A free global community</p>
           <h2 id="about-vision-title">
-            A connected youth ecosystem, where talent, ideas, and institutions
-            can create <span>meaningful impact.</span>
+            A community for public speaking, debate, and{' '}
+            <span>leadership development.</span>
           </h2>
           <p>
-            We see a future where young people and the organizations around them
-            can find common ground, learn from one another, and turn possibility
-            into purposeful participation.
+            InteractUp’s public website describes this community for students
+            across disciplines, working professionals, and founders.
           </p>
         </Reveal>
       </div>

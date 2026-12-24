@@ -10,24 +10,24 @@ function EcosystemSection() {
     >
       <div className="container about-ecosystem-layout">
         <Reveal className="ecosystem-copy">
-          <p className="about-section-index">05 / THE ECOSYSTEM</p>
+          <p className="about-section-index">05 / THE INTERACTUP ECOSYSTEM</p>
           <h2 id="about-ecosystem-title">
             Many perspectives.
             <span> One connected space.</span>
           </h2>
           <p>
-            Young people bring ideas and energy. Educational institutions,
-            companies, partners, and communities bring different contexts and
-            ways to participate. InteractUp helps make room for those
-            connections.
+            The official website names students, working professionals,
+            founders, colleges, corporate collaborators, and global community
+            participants as part of the wider ecosystem.
           </p>
           <p className="ecosystem-caption">
-            A shared ecosystem grows through exchange—not in isolation.
+            A visual overview of audiences and pathways—not a verified
+            organization chart or partner directory.
           </p>
         </Reveal>
         <Reveal className="ecosystem-visual-wrap" delay={0.1}>
           <div
-            aria-label="InteractUp connects students and young professionals, colleges and institutions, companies and partners, and communities and event participants"
+            aria-label="Illustrative map of InteractUp audiences including students, professionals, founders, colleges, corporate collaborators, and global community participants"
             className="ecosystem-visual"
             role="img"
           >

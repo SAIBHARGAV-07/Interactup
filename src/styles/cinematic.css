@@ -109,23 +109,12 @@ body .app-shell .site-footer::before {
   right: 0;
   left: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(103, 232, 249, 0.7), transparent);
+  background: linear-gradient(90deg, transparent, rgba(212, 176, 106, 0.7), transparent);
   content: '';
 }
 
 body .app-shell .footer-main {
   padding-block: 70px 54px;
-}
-
-body .app-shell .footer-links a,
-body .app-shell .footer-contact {
-  transition:
-    color 180ms ease,
-    transform 180ms var(--ease-cinematic);
-}
-
-body .app-shell .footer-contact:hover {
-  transform: translateX(3px);
 }
 
 .editorial-photo {
@@ -139,7 +128,7 @@ body .app-shell .footer-contact:hover {
   position: absolute;
   z-index: -1;
   inset: 14px -14px -14px 14px;
-  border: 1px solid rgba(6, 182, 212, 0.38);
+  border: 1px solid rgba(212, 176, 106, 0.38);
   content: '';
   pointer-events: none;
 }
@@ -212,8 +201,8 @@ body .home-page .hero-atmosphere {
   inset: 0;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 4% 92%, rgba(6, 182, 212, 0.14), transparent 28%),
-    radial-gradient(ellipse at 67% 12%, rgba(79, 70, 229, 0.24), transparent 36%),
+    radial-gradient(ellipse at 4% 92%, rgba(212, 176, 106, 0.14), transparent 28%),
+    radial-gradient(ellipse at 67% 12%, rgba(37, 74, 122, 0.24), transparent 36%),
     linear-gradient(112deg, #101827 0%, #111a2b 56%, #16243d 100%);
   pointer-events: none;
 }
@@ -224,11 +213,11 @@ body .home-page .hero-atmosphere::after {
   right: -210px;
   width: min(58vw, 760px);
   aspect-ratio: 1;
-  border: 1px solid rgba(125, 211, 252, 0.09);
+  border: 1px solid rgba(212, 176, 106, 0.09);
   border-radius: 50%;
   box-shadow:
-    0 0 0 48px rgba(139, 92, 246, 0.035),
-    0 0 0 110px rgba(6, 182, 212, 0.025);
+    0 0 0 48px rgba(93, 126, 168, 0.035),
+    0 0 0 110px rgba(212, 176, 106, 0.025);
   content: '';
   animation: cinematic-orbit 36s ease-in-out infinite alternate;
 }
@@ -254,23 +243,23 @@ body .home-page .hero-copy .eyebrow {
 
 body .home-page .eyebrow-mark {
   border-radius: 50%;
-  box-shadow: 0 0 0 5px rgba(6, 182, 212, 0.16);
+  box-shadow: 0 0 0 5px rgba(212, 176, 106, 0.16);
 }
 
 body .home-page .hero-copy h1 {
   max-width: 12ch;
   margin-bottom: 25px;
   color: #fff;
-  font-size: clamp(3.7rem, 6.3vw, 6.75rem);
+  font-size: clamp(3.2rem, 6vw, 5.4rem);
   font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.075em;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 
 body .home-page .hero-copy h1 span {
   display: block;
   margin-top: 0.12em;
-  color: #8de3ee;
+  color: #F0D79A;
 }
 
 body .home-page .hero-description {
@@ -283,19 +272,6 @@ body .home-page .hero-description {
 
 body .home-page .hero-actions {
   gap: 16px 27px;
-}
-
-body .home-page .hero-secondary-link {
-  color: #f2f6fc;
-}
-
-body .home-page .hero-secondary-link svg {
-  color: #8de3ee;
-  transition: transform 180ms var(--ease-cinematic);
-}
-
-body .home-page .hero-secondary-link:hover svg {
-  transform: translate(3px, -3px);
 }
 
 body .home-page .hero-visual-wrap {
@@ -321,7 +297,7 @@ body .home-page .home-hero-photo .editorial-photo-frame img {
 
 body .home-page .home-hero-photo::before {
   inset: 16px -16px -16px 16px;
-  border-color: rgba(141, 227, 238, 0.54);
+  border-color: rgba(212, 176, 106, 0.54);
 }
 
 body .home-page .home-hero-photo .editorial-photo-caption {
@@ -329,7 +305,7 @@ body .home-page .home-hero-photo .editorial-photo-caption {
 }
 
 body .home-page .home-hero-photo .editorial-photo-caption span:first-child {
-  color: #8de3ee;
+  color: #F0D79A;
 }
 
 body .home-page .hero-scroll {
@@ -339,7 +315,7 @@ body .home-page .hero-scroll {
 }
 
 body .home-page .hero-scroll svg {
-  color: #8de3ee;
+  color: #F0D79A;
   animation: scroll-cue 1.8s ease-in-out infinite;
 }
 
@@ -471,7 +447,7 @@ body .home-page .category-row:hover {
 body .home-page .initiatives-section {
   padding-block: clamp(82px, 9vw, 128px);
   background:
-    radial-gradient(ellipse at 86% 20%, rgba(79, 70, 229, 0.2), transparent 34%),
+    radial-gradient(ellipse at 86% 20%, rgba(37, 74, 122, 0.2), transparent 34%),
     #111827;
 }
 
@@ -552,7 +528,7 @@ body .home-page .cta-icon {
 body .about-page .about-hero {
   min-height: 660px;
   background:
-    radial-gradient(ellipse at 0% 100%, rgba(6, 182, 212, 0.09), transparent 33%),
+    radial-gradient(ellipse at 0% 100%, rgba(212, 176, 106, 0.09), transparent 33%),
     #f6f8fc;
 }
 
@@ -585,7 +561,7 @@ body .about-page .about-hero-photo .editorial-photo-frame img {
 body .opportunities-page .opportunity-hero {
   padding-block: 48px 80px;
   background:
-    radial-gradient(ellipse at 95% 0%, rgba(6, 182, 212, 0.12), transparent 32%),
+    radial-gradient(ellipse at 95% 0%, rgba(212, 176, 106, 0.12), transparent 32%),
     #f5f7fb;
 }
 
@@ -651,7 +627,7 @@ body .opportunities-page .opportunity-dialog::backdrop {
 
 body .community-page .community-hero {
   background:
-    radial-gradient(ellipse at 90% 12%, rgba(79, 70, 229, 0.24), transparent 35%),
+    radial-gradient(ellipse at 90% 12%, rgba(37, 74, 122, 0.24), transparent 35%),
     #111827;
 }
 
@@ -668,7 +644,7 @@ body .community-page .community-hero-copy h1 {
 }
 
 body .community-page .community-hero-copy h1 span {
-  color: #8de3ee;
+  color: #F0D79A;
 }
 
 body .community-page .community-eyebrow,
@@ -677,13 +653,8 @@ body .community-page .community-scroll-link {
   color: #c1ccdc;
 }
 
-body .community-page .community-text-link {
-  color: #fff;
-}
-
-body .community-page .community-text-link svg,
 body .community-page .community-scroll-link svg {
-  color: #8de3ee;
+  color: #F0D79A;
 }
 
 body .community-page .community-hero-photo .editorial-photo-frame {
@@ -700,12 +671,12 @@ body .community-page .community-hero-photo .editorial-photo-caption {
 }
 
 body .community-page .community-hero-photo .editorial-photo-caption span:first-child {
-  color: #8de3ee;
+  color: #F0D79A;
 }
 
 body .initiatives-page .initiatives-hero {
   background:
-    radial-gradient(ellipse at 7% 93%, rgba(6, 182, 212, 0.1), transparent 30%),
+    radial-gradient(ellipse at 7% 93%, rgba(212, 176, 106, 0.1), transparent 30%),
     #f7f8fc;
 }
 
@@ -739,7 +710,7 @@ body .engagement-page .eng-hero {
   --hero-muted: #526078;
   padding-block: clamp(78px, 10vw, 128px);
   background:
-    radial-gradient(ellipse at 92% 8%, rgba(6, 182, 212, 0.11), transparent 31%),
+    radial-gradient(ellipse at 92% 8%, rgba(212, 176, 106, 0.11), transparent 31%),
     #f5f7fb;
 }
 
@@ -770,14 +741,14 @@ body .contact-page .contact-hero {
   --hero-ink: #fff;
   --hero-muted: #c4cede;
   background:
-    radial-gradient(ellipse at 91% 11%, rgba(79, 70, 229, 0.28), transparent 35%),
+    radial-gradient(ellipse at 91% 11%, rgba(37, 74, 122, 0.28), transparent 35%),
     #111827;
 }
 
 body .campus-page .campus-hero,
 body .brands-page .brands-hero {
   background:
-    radial-gradient(ellipse at 94% 7%, rgba(6, 182, 212, 0.12), transparent 32%),
+    radial-gradient(ellipse at 94% 7%, rgba(212, 176, 106, 0.12), transparent 32%),
     #f4f7fb;
 }
 
@@ -1052,19 +1023,6 @@ body .editorial-photo-caption {
     aspect-ratio: 1.22;
   }
 
-  body .engagement-page .eng-closing-content {
-    flex-wrap: wrap;
-  }
-
-  body .engagement-page .eng-closing-content > div:nth-child(2) {
-    flex-basis: calc(100% - 64px);
-  }
-
-  body .engagement-page .eng-closing-content > .button-link,
-  body .engagement-page .eng-closing-actions {
-    margin-left: 52px;
-  }
-
   body .opportunities-page .opportunity-dialog {
     max-height: 90vh;
     border-radius: 3px 3px 32px 3px;
@@ -1172,14 +1130,6 @@ body .editorial-photo-caption {
     padding-block: 54px 64px;
   }
 
-  body .engagement-page .eng-closing-content > .button-link,
-  body .engagement-page .eng-closing-actions {
-    margin-left: 0;
-  }
-
-  body .engagement-page .eng-closing-actions {
-    flex-wrap: wrap;
-  }
 }
 
 @keyframes cinematic-orbit {
@@ -1276,7 +1226,7 @@ body .home-page .home-hero-photo .editorial-photo-caption {
 }
 
 body .home-page .home-hero-photo .editorial-photo-caption span:first-child {
-  color: #8de3ee;
+  color: #F0D79A;
 }
 
 body .home-page .hero-scroll {
@@ -1328,7 +1278,7 @@ body .about-page .about-hero-copy {
 body .opportunities-page .opportunity-hero {
   padding-block: 0;
   background:
-    radial-gradient(ellipse at 2% 92%, rgba(6, 182, 212, 0.1), transparent 28%),
+    radial-gradient(ellipse at 2% 92%, rgba(212, 176, 106, 0.1), transparent 28%),
     #111827;
 }
 
@@ -1352,7 +1302,7 @@ body .opportunities-page .opportunity-hero h1 {
 }
 
 body .opportunities-page .opportunity-hero h1 span {
-  color: #8de3ee;
+  color: #F0D79A;
 }
 
 body .opportunities-page .opportunity-hero-description {
@@ -1392,7 +1342,7 @@ body .opportunities-page .opportunity-hero-photo .editorial-photo-caption {
 
 body .opportunities-page .opportunity-hero-photo .editorial-photo-caption span:first-child,
 body .opportunities-page .opportunity-scroll-link {
-  color: #8de3ee;
+  color: #F0D79A;
 }
 
 body .opportunities-page .opportunity-card {
@@ -1416,8 +1366,8 @@ body .community-page .community-hero-photo .editorial-photo-frame {
 
 body .initiatives-page .initiatives-hero {
   background:
-    radial-gradient(ellipse at 4% 92%, rgba(6, 182, 212, 0.12), transparent 31%),
-    radial-gradient(ellipse at 83% 3%, rgba(79, 70, 229, 0.22), transparent 35%),
+    radial-gradient(ellipse at 4% 92%, rgba(212, 176, 106, 0.12), transparent 31%),
+    radial-gradient(ellipse at 83% 3%, rgba(37, 74, 122, 0.22), transparent 35%),
     #111827;
 }
 
@@ -1432,7 +1382,7 @@ body .initiatives-page .initiatives-hero h1 {
 }
 
 body .initiatives-page .initiatives-hero h1 span {
-  color: #8de3ee;
+  color: #F0D79A;
 }
 
 body .initiatives-page .initiatives-eyebrow,
@@ -1441,13 +1391,8 @@ body .initiatives-page .initiatives-scroll-link {
   color: #c4cede;
 }
 
-body .initiatives-page .initiatives-hero-secondary {
-  color: #ffffff;
-}
-
-body .initiatives-page .initiatives-hero-secondary svg,
 body .initiatives-page .initiatives-scroll-link svg {
-  color: #8de3ee;
+  color: #F0D79A;
 }
 
 body .initiatives-page .initiatives-hero-photo .editorial-photo-frame {
@@ -1546,7 +1491,7 @@ body .contact-page .contact-hero {
   --hero-ink: #111827;
   --hero-muted: #526078;
   background:
-    radial-gradient(ellipse at 5% 90%, rgba(6, 182, 212, 0.1), transparent 31%),
+    radial-gradient(ellipse at 5% 90%, rgba(212, 176, 106, 0.1), transparent 31%),
     linear-gradient(120deg, #f8faff, #edf2fb);
 }
 

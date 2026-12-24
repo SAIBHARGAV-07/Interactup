@@ -1,24 +1,20 @@
-import { ArrowUpRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
 import Reveal from '../common/Reveal.jsx'
 
 const purposeSteps = [
   {
     number: '01',
-    title: 'Discover',
-    description: 'Help young people find opportunities worth exploring.',
+    title: 'Speak',
+    description: 'Practice public speaking, fluency, and impromptu expression.',
   },
   {
     number: '02',
-    title: 'Connect',
-    description:
-      'Bring individuals and institutions into conversations that matter.',
+    title: 'Debate',
+    description: 'Exchange ideas, listen closely, and build confidence through discussion.',
   },
   {
     number: '03',
-    title: 'Take part',
-    description:
-      'Encourage leadership, innovation, collaboration, and meaningful participation.',
+    title: 'Lead & build',
+    description: 'Explore leadership, live project, and startup pathways with a community.',
   },
 ]
 
@@ -37,25 +33,21 @@ function OurStory() {
             <span />
             <span />
           </div>
-          <p className="story-aside-note">Purpose, not a timeline.</p>
+          <p className="story-aside-note">          A community, not a résumé.</p>
         </Reveal>
 
         <Reveal className="about-story-main" delay={0.08}>
-          <p className="about-kicker">Why InteractUp exists</p>
+          <p className="about-kicker">A public speaking & leadership community</p>
           <h2 id="about-story-title">
-            Potential is everywhere.
-            <span> Connection helps it travel.</span>
+            You do not have to be great to start.
+            <span> You have to start.</span>
           </h2>
           <p className="about-story-description">
-            InteractUp exists to help young people discover opportunities,
-            develop as leaders and innovators, and connect with institutions
-            around them. It is an invitation to move beyond observing—to learn,
-            collaborate, and participate in shaping what comes next.
+            The official website positions InteractUp as a free global community
+            for students across academic streams, working professionals, and
+            founders. It describes a place to practice impromptu speaking and
+            debate, take part in live projects, and connect across communities.
           </p>
-          <Link className="about-inline-link" to="/community">
-            Explore the community
-            <ArrowUpRight aria-hidden="true" size={17} />
-          </Link>
         </Reveal>
 
         <Reveal className="purpose-steps-wrap">

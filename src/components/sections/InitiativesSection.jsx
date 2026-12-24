@@ -6,49 +6,50 @@ import Reveal from '../common/Reveal.jsx'
 function InitiativesSection() {
   return (
     <section
-      aria-labelledby="initiatives-title"
+      aria-labelledby="ecosystems-title"
       className="initiatives-section"
-      id="initiatives"
+      id="ecosystems"
     >
       <div className="container initiatives-layout">
         <Reveal className="initiatives-heading">
-          <p className="section-index section-index-light">03 / IN MOTION</p>
-          <h2 id="initiatives-title">
-            Make space
+          <p className="section-index section-index-light">05 / SPECIALIZED ECOSYSTEMS</p>
+          <h2 id="ecosystems-title">
+            Thirteen spaces
             <br />
-            for <span>what’s possible.</span>
+            for <span>shared growth.</span>
           </h2>
           <p className="initiatives-intro">
-            The strongest initiatives begin by listening to young people and
-            building around their potential.
+            Explore the ecosystems named on the official InteractUp website.
+            These descriptions reflect the reference site and do not confirm
+            current schedules or openings.
           </p>
-          <Link className="light-arrow-link" to="/initiatives">
-            Discover our initiatives
-            <ArrowUpRight aria-hidden="true" size={17} />
-          </Link>
           <span aria-hidden="true" className="initiatives-orbit" />
         </Reveal>
 
         <div className="initiative-themes">
-          {initiativeThemes.map(({ description, icon: Icon, index, title }, order) => (
+          {initiativeThemes.map(({ description, icon: Icon, id, title, to, linkLabel }, order) => (
             <Reveal
               className="initiative-theme"
               delay={order * 0.08}
-              key={title}
+              key={id}
             >
-              <span className="initiative-index">{index}</span>
-              <span className="initiative-icon">
-                <Icon aria-hidden="true" size={21} strokeWidth={1.7} />
-              </span>
-              <div>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </div>
-              <span aria-hidden="true" className="initiative-rule" />
+              <Link className="ecosystem-home-row" to={to}>
+                <span className="initiative-index">{String(order + 1).padStart(2, '0')}</span>
+                <span className="initiative-icon">
+                  <Icon aria-hidden="true" size={21} strokeWidth={1.7} />
+                </span>
+                <span className="ecosystem-home-copy">
+                  <span className="ecosystem-home-title">{title}</span>
+                  <span className="ecosystem-home-description">{description}</span>
+                </span>
+                <span className="ecosystem-home-link">{linkLabel}</span>
+                <ArrowUpRight aria-hidden="true" size={18} />
+              </Link>
             </Reveal>
           ))}
           <p className="initiative-note">
-            These are focus areas, not named or currently running programs.
+            Ecosystem names and summaries are based on the official site.
+            Confirm activity and details through its official channels.
           </p>
         </div>
       </div>

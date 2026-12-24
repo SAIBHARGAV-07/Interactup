@@ -11,17 +11,18 @@ function CoreValues() {
       <div className="container">
         <div className="about-values-heading">
           <Reveal>
-            <p className="about-section-index">04 / OUR CORE VALUES</p>
+            <p className="about-section-index">04 / AREAS OF FOCUS</p>
             <h2 id="about-values-title">
-              Principles that keep
+              Practice, projects,
               <br />
-              <span>possibility open.</span>
+              <span>learning, and exchange.</span>
             </h2>
           </Reveal>
           <Reveal delay={0.08}>
             <p>
-              These are the commitments behind how InteractUp approaches youth
-              empowerment and connection.
+              These themes summarize public descriptions on the official
+              website. They are not presented as a verified list of
+              organizational values.
             </p>
           </Reveal>
         </div>

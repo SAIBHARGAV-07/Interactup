@@ -8,7 +8,7 @@
   overflow: hidden;
   padding-block: 42px 76px;
   background:
-    radial-gradient(ellipse at 83% 48%, rgba(79, 70, 229, 0.08), transparent 34%),
+    radial-gradient(ellipse at 83% 48%, rgba(37, 74, 122, 0.08), transparent 34%),
     linear-gradient(180deg, #f8faff 0%, #fff 100%);
 }
 
@@ -26,7 +26,7 @@
 .opportunity-hero-glow::before,
 .opportunity-hero-glow::after {
   position: absolute;
-  border: 1px solid rgba(79, 70, 229, 0.06);
+  border: 1px solid rgba(37, 74, 122, 0.06);
   border-radius: 50%;
   content: '';
 }
@@ -72,7 +72,7 @@
   height: 8px;
   border-radius: 2px;
   background: var(--neo-cyan);
-  box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.12);
+  box-shadow: 0 0 0 4px rgba(212, 176, 106, 0.12);
 }
 
 .opportunity-hero h1 {
@@ -209,7 +209,7 @@
 
 .ring-two {
   width: 62%;
-  border-color: rgba(139, 92, 246, 0.15);
+  border-color: rgba(93, 126, 168, 0.15);
 }
 
 .opportunity-art-lines {
@@ -316,7 +316,7 @@
   height: 9px;
   border-radius: 50%;
   background: var(--neo-cyan);
-  box-shadow: 0 0 0 6px rgba(6, 182, 212, 0.11);
+  box-shadow: 0 0 0 6px rgba(212, 176, 106, 0.11);
 }
 
 .spark-one {
@@ -328,7 +328,7 @@
   right: 14%;
   bottom: 31%;
   background: var(--violet);
-  box-shadow: 0 0 0 6px rgba(139, 92, 246, 0.11);
+  box-shadow: 0 0 0 6px rgba(93, 126, 168, 0.11);
 }
 
 .opportunity-categories {
@@ -563,7 +563,7 @@
 }
 
 .opportunity-card[data-category='leadership'] {
-  --opportunity-accent: #4f46e5;
+  --opportunity-accent: #142B52;
   --opportunity-wash: #f0efff;
 }
 
@@ -755,7 +755,7 @@
 .opportunity-how {
   padding-block: 94px 102px;
   background:
-    radial-gradient(ellipse at 88% 40%, rgba(79, 70, 229, 0.23), transparent 34%),
+    radial-gradient(ellipse at 88% 40%, rgba(37, 74, 122, 0.23), transparent 34%),
     var(--midnight-navy);
   color: #fff;
 }
@@ -833,7 +833,7 @@
   overflow: hidden;
   padding-block: 91px 98px;
   background:
-    radial-gradient(ellipse at 93% 5%, rgba(6, 182, 212, 0.09), transparent 29%),
+    radial-gradient(ellipse at 93% 5%, rgba(212, 176, 106, 0.09), transparent 29%),
     #fff;
   text-align: center;
 }

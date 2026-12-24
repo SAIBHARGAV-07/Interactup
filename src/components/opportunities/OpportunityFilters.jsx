@@ -13,7 +13,7 @@ function OpportunityFilters({
   return (
     <div className="opportunity-filter-bar">
       <p aria-live="polite" className="opportunity-result-count">
-        <strong>{filteredCount}</strong> of {totalCount} illustrative demos
+        <strong>{filteredCount}</strong> of {totalCount} described pathways
         {activeCategory ? <span> in {activeCategory}</span> : null}
       </p>
       <div className="opportunity-filter-actions">

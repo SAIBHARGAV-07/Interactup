@@ -10,18 +10,18 @@ function CommunityPillars() {
       <div className="container community-pillars-layout">
         <Reveal className="community-pillars-intro">
           <p className="community-section-index community-index-light">
-            02 / WHAT BRINGS US TOGETHER
+            02 / WHAT THE OFFICIAL SITE HIGHLIGHTS
           </p>
           <h2 id="community-pillars-title">
-            A community is
+            Practice a voice.
             <br />
-            what we make
+            Exchange ideas.
             <br />
-            <span>together.</span>
+            <span>Build together.</span>
           </h2>
           <p>
-            These values describe the spirit InteractUp hopes to encourage:
-            curious, generous, and full of room to grow.
+            Speaking, debate, leadership, project work, and collaboration are
+            among the themes named on the official website.
           </p>
         </Reveal>
         <div className="community-pillar-list">

@@ -13,13 +13,15 @@ const steps = [
   },
   {
     number: '03',
-    title: 'Review requirements',
-    description: 'Check eligibility, timing, and details with the organizer.',
+    title: 'Verify the details',
+    description:
+      'Confirm the organizer, eligibility, timing, and terms through an official channel.',
   },
   {
     number: '04',
-    title: 'Apply with confidence',
-    description: 'Use only the organizer’s verified application destination.',
+    title: 'Choose your next step',
+    description:
+      'This site does not accept applications; follow official instructions only.',
   },
 ]
 
@@ -33,16 +35,17 @@ function HowItWorks() {
       <div className="container">
         <Reveal className="how-heading">
           <p className="opportunity-section-index opportunity-index-light">
-            03 / HOW TO EXPLORE
+            03 / BEFORE YOU TAKE PART
           </p>
           <h2 id="how-it-works-title">
-            From curiosity
+            Explore with curiosity.
             <br />
-            to a considered next step.
+            Verify before committing.
           </h2>
           <p>
-            Demo cards show the discovery experience. For real opportunities,
-            confirm important details with the organizer before applying.
+            These pathway summaries reflect descriptions on the official
+            website, not confirmed current openings. Confirm details directly
+            with InteractUp before committing or sharing personal information.
           </p>
         </Reveal>
         <ol className="how-steps">

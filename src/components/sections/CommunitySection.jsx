@@ -1,46 +1,45 @@
-import { ArrowUpRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import EditorialPhoto from '../common/EditorialPhoto.jsx'
 import Reveal from '../common/Reveal.jsx'
+import EditorialPhoto from '../common/EditorialPhoto.jsx'
+import { communityHighlights } from '../../data/communityContent.js'
 import { visualStories } from '../../data/photography.js'
 
 function CommunitySection() {
   return (
     <section
       aria-labelledby="community-title"
-      className="community-section"
-      id="community"
+      className="community-section home-gallery-section"
+      id="community-gallery"
     >
-      <div className="container community-layout">
+      <div className="container">
         <Reveal className="community-copy">
-          <p className="section-index">04 / BETTER, TOGETHER</p>
+          <p className="section-index">08 / COMMUNITY GALLERY</p>
           <h2 id="community-title">
-            Different voices.
+            Workshops, debates,
             <br />
-            <span>Shared possibility.</span>
+            <span>and shared learning.</span>
           </h2>
           <p>
-            When students, young professionals, colleges, and organizations
-            connect, fresh perspectives can travel further. InteractUp is a
-            place to start those conversations.
+            Explore illustrative scenes inspired by speaking practice,
+            collaboration, and community. These are not verified InteractUp
+            event photographs or member portraits.
           </p>
-          <div className="community-links">
-            <Link className="inline-arrow-link" to="/community">
-              Meet the community
-              <ArrowUpRight aria-hidden="true" size={17} />
-            </Link>
-            <Link className="inline-arrow-link" to="/campus-connect">
-              Campus Connect
-              <ArrowUpRight aria-hidden="true" size={17} />
-            </Link>
-          </div>
         </Reveal>
-        <Reveal className="community-visual-wrap" delay={0.12}>
-          <EditorialPhoto
-            className="home-community-photo"
-            image={visualStories.homeCommunity}
-          />
-        </Reveal>
+        <div className="home-gallery-grid">
+          {communityHighlights.map(({ description, label, number, photo, title }, index) => (
+            <Reveal className={`home-gallery-card gallery-${number}`} delay={index * 0.07} key={number}>
+              <EditorialPhoto
+                className="home-gallery-photo"
+                image={visualStories[photo]}
+              />
+              <div className="home-gallery-copy">
+                <span>{label}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <small>ILLUSTRATIVE SCENE · NOT AN EVENT</small>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   )

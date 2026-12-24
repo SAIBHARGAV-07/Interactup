@@ -1,5 +1,4 @@
-import { ArrowUpRight, Compass } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Compass } from 'lucide-react'
 import Reveal from '../common/Reveal.jsx'
 
 function MissionStatement() {
@@ -17,18 +16,13 @@ function MissionStatement() {
           </span>
         </Reveal>
         <Reveal className="mission-statement-copy" delay={0.08}>
-          <p className="about-kicker">What guides the work</p>
+          <p className="about-kicker">The ecosystem described by InteractUp</p>
           <h2 id="about-mission-title">
-            Empower young people by connecting them with{' '}
+            A place to practice speaking, build leadership, and explore{' '}
             <span>
-              opportunities, leadership, innovation, and collaborative
-              experiences.
+              projects, peer learning, and global community.
             </span>
           </h2>
-          <Link className="about-inline-link" to="/opportunities">
-            Find an opportunity
-            <ArrowUpRight aria-hidden="true" size={17} />
-          </Link>
         </Reveal>
       </div>
       <div aria-hidden="true" className="mission-side-mark">

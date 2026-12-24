@@ -16,16 +16,16 @@ function InitiativeProgression() {
       <div className="container">
         <Reveal className="initiative-progression-heading">
           <p className="initiative-section-index initiative-index-light">
-            03 / FROM IDEA TO IMPACT
+            04 / A CONCEPTUAL JOURNEY
           </p>
           <h2 id="initiative-progression-title">
-            Every next step
+            Explore a possible
             <br />
-            <span>starts with curiosity.</span>
+            <span>path through the ecosystem.</span>
           </h2>
           <p>
-            Choose a stage to explore one possible direction from a first idea
-            toward thoughtful contribution.
+            This local interactive sequence is a design concept, not an
+            official program process or required member journey.
           </p>
         </Reveal>
 

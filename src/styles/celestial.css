@@ -1,0 +1,2693 @@
+:root {
+  --container-width: 1280px;
+  --sidebar-width: 282px;
+  --ink-deep: var(--deep-space-navy);
+  --ink-soft: var(--silver-blue);
+  --paper-soft: #111b35;
+  --line-soft: rgba(199, 210, 224, 0.17);
+  --shadow-editorial: 0 28px 80px rgba(0, 0, 0, 0.32);
+  --ease-cinematic: cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  overflow-x: clip;
+  background: var(--deep-space-navy);
+  color: var(--warm-white);
+}
+
+body .app-shell {
+  min-height: 100vh;
+  overflow: clip;
+  background: var(--deep-space-navy);
+  color: var(--warm-white);
+}
+
+body .app-shell .container {
+  width: min(var(--container-width), calc(100% - 88px));
+}
+
+body .app-shell .app-main-column {
+  min-width: 0;
+  margin-left: var(--sidebar-width);
+}
+
+body .app-shell #main-content {
+  min-width: 0;
+  min-height: 60vh;
+  background: var(--deep-space-navy);
+}
+
+
+body .app-shell #main-content :is(
+  .eyebrow,
+  .section-index,
+  .about-section-index,
+  .community-section-index,
+  .eng-section-index,
+  .initiative-section-index,
+  .opportunity-section-index,
+  .official-section-index,
+  .official-overline,
+  .community-eyebrow,
+  .initiatives-eyebrow,
+  .initiative-theme-overline,
+  .initiative-audience-eyebrow,
+  .eng-eyebrow
+) {
+  font-size: 0.73rem;
+  line-height: 1.55;
+}
+
+body .app-shell a {
+  text-underline-offset: 0.2em;
+}
+
+body .app-shell :is(.home-page, .about-page, .opportunities-page, .initiatives-page, .community-page, .engagement-page, .feature-page) {
+  overflow: clip;
+  background: var(--deep-space-navy);
+  color: var(--warm-white);
+}
+
+body .app-shell .site-header {
+  position: fixed;
+  z-index: 60;
+  inset: 0 auto 0 0;
+  display: flex;
+  width: var(--sidebar-width);
+  flex-direction: column;
+  align-items: stretch;
+  padding: 27px 19px 18px;
+  border: 0;
+  border-right: 1px solid rgba(212, 176, 106, 0.2);
+  background:
+    linear-gradient(160deg, rgba(20, 43, 82, 0.82), transparent 44%),
+    #080e21;
+  box-shadow: 12px 0 44px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(18px);
+}
+
+.mobile-topbar,
+.sidebar-backdrop {
+  display: none;
+}
+
+.sidebar-brand {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 5px 17px;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--warm-white);
+}
+
+.sidebar-brand-mark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(240, 215, 154, 0.74);
+  color: var(--light-gold);
+  font-family: var(--font-heading);
+  font-size: 1.85rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.sidebar-brand-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.sidebar-brand-copy strong {
+  color: var(--warm-white);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+}
+
+.sidebar-brand-copy small {
+  color: var(--silver-blue);
+  font-size: 0.73rem;
+  letter-spacing: 0.06em;
+}
+
+.sidebar-edition {
+  margin: 20px 4px 16px;
+  color: var(--light-gold);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.sidebar-navigation {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 15px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0 2px 15px;
+  scrollbar-color: rgba(212, 176, 106, 0.32) transparent;
+  scrollbar-width: thin;
+}
+
+.sidebar-link-group {
+  display: grid;
+  gap: 3px;
+}
+
+.sidebar-link-group h2 {
+  margin: 0 0 5px;
+  padding: 0 10px;
+  color: var(--color-subtle);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.sidebar-link {
+  position: relative;
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-left: 2px solid transparent;
+  color: var(--silver-blue);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.sidebar-link svg {
+  flex: 0 0 auto;
+  color: #aab8cd;
+  transition: color 180ms ease;
+}
+
+.sidebar-link:hover {
+  transform: translateX(2px);
+  background: rgba(199, 210, 224, 0.055);
+  color: var(--warm-white);
+}
+
+.sidebar-link:hover svg,
+.sidebar-link.is-active svg {
+  color: var(--light-gold);
+}
+
+.sidebar-link.is-active {
+  border-left-color: var(--antique-gold);
+  background: linear-gradient(90deg, rgba(212, 176, 106, 0.14), rgba(212, 176, 106, 0.025));
+  color: var(--light-gold);
+}
+
+.sidebar-footnote {
+  padding: 11px 2px 0;
+  color: var(--color-subtle);
+  font-size: 0.73rem;
+  line-height: 1.55;
+}
+
+body .app-shell .site-footer {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(212, 176, 106, 0.28);
+  background:
+    radial-gradient(ellipse at 87% 2%, rgba(37, 74, 122, 0.33), transparent 37%),
+    #080e21;
+}
+
+body .app-shell .site-footer::before {
+  display: none;
+}
+
+body .app-shell .footer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 34px;
+  padding-block: 58px 42px;
+}
+
+body .app-shell .footer-wordmark {
+  color: var(--warm-white);
+}
+
+body .app-shell .footer-wordmark .wordmark-symbol {
+  border: 1px solid var(--antique-gold);
+  border-radius: 0;
+  background: transparent;
+  color: var(--light-gold);
+  box-shadow: none;
+}
+
+body .app-shell .footer-intro p,
+body .app-shell .footer-bottom {
+  color: #aab8cd;
+}
+
+body .app-shell .footer-context {
+  max-width: 31rem;
+  justify-self: end;
+}
+
+body .app-shell .footer-context strong {
+  color: var(--light-gold);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body .app-shell .footer-context p {
+  margin: 11px 0 0;
+  color: var(--silver-blue);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+body .app-shell .footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding-block: 17px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.75rem;
+}
+
+body .app-shell .button-link,
+body .app-shell .nav-cta,
+body .app-shell .mobile-nav-cta {
+  min-height: 50px;
+  padding: 0 20px;
+  border: 1px solid var(--antique-gold);
+  border-radius: 0;
+  background: var(--antique-gold);
+  color: var(--deep-space-navy);
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+body .app-shell .button-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--light-gold);
+  background: var(--light-gold);
+}
+
+body .app-shell .route-loading {
+  display: grid;
+  min-height: 64vh;
+  place-items: center;
+  color: var(--light-gold);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+}
+
+body .app-shell .editorial-photo::before {
+  border-color: rgba(212, 176, 106, 0.62);
+}
+
+body .app-shell .editorial-photo-frame {
+  border: 1px solid rgba(240, 215, 154, 0.23);
+  border-radius: 0;
+  background: #14213d;
+  box-shadow: var(--shadow-editorial);
+}
+
+body .app-shell .editorial-photo-frame::after {
+  background: linear-gradient(180deg, rgba(10, 16, 38, 0.02), transparent 45%, rgba(10, 16, 38, 0.4));
+}
+
+body .app-shell .editorial-photo-caption {
+  color: #b5c2d5;
+}
+
+body .app-shell .editorial-photo-caption span:first-child {
+  color: var(--light-gold);
+}
+
+body .app-shell :is(.home-hero, .about-page > section:first-child, .opportunity-hero, .initiatives-hero, .community-hero, .engagement-page .eng-hero) {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 82% 30%, rgba(37, 74, 122, 0.37), transparent 35%),
+    radial-gradient(ellipse at 3% 96%, rgba(212, 176, 106, 0.085), transparent 30%),
+    var(--deep-space-navy);
+  color: var(--warm-white);
+}
+
+body .app-shell .home-hero {
+  min-height: min(810px, 96vh);
+  padding-block: clamp(72px, 8vw, 112px) 76px;
+}
+
+body .app-shell .hero-layout {
+  min-height: 620px;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: clamp(38px, 5vw, 78px);
+}
+
+body .app-shell .hero-copy {
+  max-width: 710px;
+}
+
+body .app-shell .home-page .hero-copy {
+  width: min(100%, 790px);
+  max-width: 790px;
+}
+
+body .app-shell .eyebrow {
+  color: var(--light-gold);
+}
+
+body .app-shell .eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.17em;
+}
+
+body .app-shell .eyebrow-mark {
+  background: var(--antique-gold);
+  box-shadow: 0 0 0 4px rgba(212, 176, 106, 0.16);
+}
+
+body .app-shell .home-hero h1 {
+  max-width: 12ch;
+  margin-bottom: 25px;
+  font-size: clamp(3.2rem, 5.6vw, 5.35rem);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+}
+
+body .app-shell .home-page .hero-copy h1 {
+  max-width: 13ch;
+  font-size: clamp(3.2rem, 5.6vw, 5.35rem);
+  line-height: 0.96;
+}
+
+body .app-shell .home-hero h1 span,
+body .app-shell .home-hero .hero-description {
+  color: var(--silver-blue);
+}
+
+body .app-shell .home-page .home-hero h1 span {
+  color: var(--light-gold);
+}
+
+body .app-shell .hero-description {
+  max-width: 530px;
+  font-size: clamp(0.99rem, 1.15vw, 1.13rem);
+  line-height: 1.8;
+}
+
+body .app-shell .hero-visual-wrap {
+  max-width: 640px;
+  justify-self: end;
+}
+
+body .app-shell .home-page .hero-visual-wrap {
+  inset-inline-start: auto;
+  max-width: 640px;
+  justify-self: end;
+  opacity: 0.92;
+}
+
+body .app-shell .home-hero-photo .editorial-photo-frame {
+  aspect-ratio: 0.95;
+}
+
+body .app-shell .hero-scroll {
+  color: var(--light-gold);
+}
+
+body .app-shell .community-overview-section {
+  background:
+    radial-gradient(ellipse at 12% 20%, rgba(37, 74, 122, 0.34), transparent 44%),
+    #0d1730;
+  color: var(--warm-white);
+}
+
+/* Unified dark celestial treatment replacing flat light/white surfaces. */
+body .app-shell :is(
+  .mission-section,
+  .opportunity-section,
+  .community-section,
+  .audience-section,
+  .home-gallery-section,
+  .about-story,
+  .about-values,
+  .about-experiences,
+  .community-audiences,
+  .community-journey,
+  .initiative-audiences,
+  .opportunity-categories,
+  .campus-ways,
+  .college-themes,
+  .brand-possibilities
+) {
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(37, 74, 122, 0.28), transparent 46%),
+    #0d1730;
+  color: var(--warm-white);
+}
+
+body .app-shell :is(
+  .audience-path,
+  .home-gallery-card,
+  .circle-prompt-list,
+  .official-update-demo,
+  .mission-compass,
+  .about-value-icon,
+  .experience-icon,
+  .participation-path-icon,
+  .journey-step-marker,
+  .community-highlight-card,
+  .initiative-theme-card,
+  .initiative-audience-icon,
+  .opportunity-search,
+  .category-control,
+  .type-filter,
+  .opportunity-card,
+  .opportunity-dialog,
+  .dialog-close,
+  .dialog-no-destination,
+  .journey-form,
+  .journey-choice,
+  .eng-reset-button,
+  .journey-result-card,
+  .speakup-workspace,
+  .speakup-timer-panel,
+  .speakup-category-list button,
+  .speakup-rating,
+  .campus-node,
+  .campus-way,
+  .brand-possibility:not(:first-child),
+  .contact-form,
+  .contact-summary
+) {
+  border-color: rgba(199, 210, 224, 0.18);
+  background:
+    linear-gradient(145deg, rgba(17, 30, 59, 0.96), rgba(10, 16, 38, 0.92));
+  color: var(--warm-white);
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(240, 215, 154, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+body .app-shell :is(
+  .speakup-rating select,
+  .contact-fields-grid input,
+  .contact-fields-grid select,
+  .contact-fields-grid textarea,
+  .contact-summary textarea
+) {
+  border-color: rgba(199, 210, 224, 0.24);
+  background: #080e21;
+  color: var(--warm-white);
+}
+
+body .app-shell :is(
+  .speakup-rating select,
+  .contact-fields-grid input,
+  .contact-fields-grid select,
+  .contact-fields-grid textarea,
+  .contact-summary textarea
+)::placeholder {
+  color: #8b9bb5;
+  opacity: 1;
+}
+
+body .app-shell .placeholder-page {
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(212, 176, 106, 0.12), transparent 36%),
+    linear-gradient(135deg, #0d1730, #111e3b);
+  border: 1px solid rgba(199, 210, 224, 0.18);
+  color: var(--warm-white);
+}
+
+body .app-shell .community-overview-section :is(h2, h3),
+body .app-shell .community-overview-section p,
+body .app-shell .community-overview-section .eyebrow,
+body .app-shell .community-overview-section .value-label {
+  color: var(--warm-white);
+}
+
+body .app-shell .community-overview-section .section-index,
+body .app-shell .community-overview-section .community-statistics-note {
+  color: var(--silver-blue);
+}
+
+body .app-shell .community-overview-section .community-statistic strong,
+body .app-shell .community-overview-section .value-icon {
+  color: var(--light-gold);
+}
+
+body .app-shell .community-overview-section .community-statistic {
+  border-color: rgba(199, 210, 224, 0.2);
+}
+
+body .app-shell .community-overview-section .mission-value {
+  border-color: rgba(199, 210, 224, 0.2);
+}
+
+/* Unified dark-surface text contract */
+body .app-shell :is(
+  .mission-section,
+  .community-section,
+  .audience-path,
+  .home-gallery-section,
+  .community-highlight-card,
+  .highlight-content,
+  .initiative-theme-card,
+  .initiative-theme-card-content,
+  .opportunity-dialog,
+  .opportunity-dialog-content,
+  .speakup-workspace,
+  .speakup-prompt-panel,
+  .speakup-timer-panel,
+  .campus-way,
+  .brand-possibility:not(:first-child),
+  .placeholder-page
+) {
+  color: var(--text-on-dark-primary);
+}
+
+body .app-shell :is(
+  .mission-section,
+  .community-section,
+  .audience-path,
+  .home-gallery-section,
+  .community-highlight-card,
+  .highlight-content,
+  .initiative-theme-card,
+  .initiative-theme-card-content,
+  .opportunity-dialog,
+  .opportunity-dialog-content,
+  .speakup-workspace,
+  .speakup-prompt-panel,
+  .speakup-timer-panel,
+  .campus-way,
+  .brand-possibility:not(:first-child),
+  .placeholder-page
+) :is(h1, h2, h3, h4) {
+  color: var(--text-on-dark-primary);
+}
+
+body .app-shell :is(
+  .mission-section,
+  .community-section,
+  .audience-path,
+  .home-gallery-section,
+  .community-highlight-card,
+  .highlight-content,
+  .initiative-theme-card,
+  .initiative-theme-card-content,
+  .opportunity-dialog,
+  .opportunity-dialog-content,
+  .speakup-workspace,
+  .speakup-prompt-panel,
+  .speakup-timer-panel,
+  .campus-way,
+  .brand-possibility:not(:first-child),
+  .placeholder-page
+) :is(p, label, legend, dt, dd) {
+  color: var(--text-on-dark-secondary);
+}
+
+body .app-shell :is(
+  .mission-section,
+  .community-section,
+  .audience-path,
+  .home-gallery-section,
+  .community-highlight-card,
+  .highlight-content,
+  .initiative-theme-card,
+  .initiative-theme-card-content,
+  .opportunity-dialog,
+  .opportunity-dialog-content,
+  .speakup-workspace,
+  .speakup-prompt-panel,
+  .speakup-timer-panel,
+  .campus-way,
+  .brand-possibility:not(:first-child),
+  .placeholder-page
+) :is(small, figcaption, .eyebrow, .section-index, .community-section-index, .eng-section-index, .initiative-section-index, .opportunity-section-index, .official-section-index, .concept-label) {
+  color: var(--color-subtle);
+}
+
+body .app-shell :is(
+  .mission-section,
+  .community-section,
+  .audience-path,
+  .home-gallery-section,
+  .community-highlight-card,
+  .highlight-content,
+  .initiative-theme-card,
+  .initiative-theme-card-content,
+  .opportunity-dialog,
+  .opportunity-dialog-content,
+  .speakup-workspace,
+  .speakup-prompt-panel,
+  .speakup-timer-panel,
+  .campus-way,
+  .brand-possibility:not(:first-child),
+  .placeholder-page
+) :is(a, .text-link) {
+  color: var(--light-gold);
+}
+
+/* Dark forms and controls */
+body .app-shell :is(.opportunity-search, .opportunity-dialog, .speakup-workspace) :is(input, textarea, select) {
+  color: var(--warm-white);
+  background-color: #080e21;
+  border-color: rgba(199, 210, 224, 0.24);
+}
+
+body .app-shell :is(.opportunity-search, .opportunity-dialog, .speakup-workspace) :is(input, textarea, select)::placeholder {
+  color: #8b9bb5;
+  opacity: 1;
+}
+
+body .app-shell .opportunity-dialog :is(button, .button-link) {
+  color: var(--warm-white);
+}
+
+body .app-shell .placeholder-page .placeholder-description,
+body .app-shell .placeholder-page .placeholder-note,
+body .app-shell .placeholder-page .eyebrow {
+  color: var(--silver-blue);
+}
+
+body .app-shell .placeholder-page a.button-link {
+  color: var(--deep-space-navy);
+}
+
+body .app-shell .audience-section {
+  background:
+    linear-gradient(130deg, rgba(20, 43, 82, 0.85), transparent 62%),
+    #0d1730;
+}
+
+body .app-shell .audience-heading > div:first-child > p,
+body .app-shell .opportunity-heading .section-index,
+body .app-shell .initiatives-section .section-index,
+body .app-shell .official-section-index,
+body .app-shell .eng-section-index,
+body .app-shell .initiative-section-index {
+  color: var(--antique-gold);
+}
+
+body .app-shell .audience-path {
+  border-top-color: rgba(212, 176, 106, 0.42);
+}
+
+body .app-shell .audience-icon,
+body .app-shell .audience-index {
+  color: var(--light-gold);
+}
+
+body .app-shell .audience-subtitle,
+body .app-shell .audience-description {
+  color: #b9c5d7;
+}
+
+body .app-shell .opportunity-section {
+  background: #0a1026;
+}
+
+body .app-shell .category-row {
+  border-top-color: rgba(199, 210, 224, 0.16);
+}
+
+body .app-shell .category-row:last-child {
+  border-bottom-color: rgba(199, 210, 224, 0.16);
+}
+
+body .app-shell .category-number,
+body .app-shell .category-icon,
+body .app-shell .category-arrow {
+  color: var(--antique-gold);
+}
+
+body .app-shell .category-title {
+  color: var(--warm-white);
+}
+
+body .app-shell .category-description,
+body .app-shell .category-disclaimer {
+  color: #aab8cd;
+}
+
+body .app-shell .category-row:hover .category-title {
+  color: var(--light-gold);
+}
+
+body .app-shell .initiatives-section {
+  background:
+    radial-gradient(ellipse at 90% 50%, rgba(37, 74, 122, 0.38), transparent 43%),
+    #111e3b;
+}
+
+body .app-shell .initiatives-section h2 span,
+body .app-shell .ecosystem-home-link {
+  color: var(--light-gold);
+}
+
+body .app-shell .ecosystem-home-row {
+  border-bottom-color: rgba(199, 210, 224, 0.16);
+}
+
+body .app-shell .ecosystem-home-title {
+  color: var(--warm-white);
+}
+
+body .app-shell .ecosystem-home-description,
+body .app-shell .initiative-note {
+  color: #aab8cd;
+}
+
+body .app-shell .college-chapter-section,
+body .app-shell .official-circle-section,
+body .app-shell .official-updates-section,
+body .app-shell .community-highlights {
+  background: #0d1730;
+}
+
+body .app-shell .official-speaking-section,
+body .app-shell .official-arena-section,
+body .app-shell .official-builder-section,
+body .app-shell .official-leadership-section {
+  background: #111e3b;
+}
+
+body .app-shell .official-builder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+body .app-shell .official-speaking-mark,
+body .app-shell .builder-card-icon,
+body .app-shell .official-text-link,
+body .app-shell .circle-prompt > span,
+body .app-shell .arena-concept > svg {
+  color: var(--light-gold);
+}
+
+body .app-shell .official-speaking-workflow li,
+body .app-shell .circle-prompt,
+body .app-shell .arena-concept,
+body .app-shell .official-builder-card,
+body .app-shell .official-update-demo {
+  border-color: rgba(199, 210, 224, 0.2);
+  background: rgba(7, 14, 33, 0.45);
+}
+
+body .app-shell .official-overline,
+body .app-shell .arena-visual-caption,
+body .app-shell .official-content-note,
+body .app-shell .official-update-demo > span {
+  color: #aab8cd;
+}
+
+body .app-shell .arena-tile-0,
+body .app-shell .arena-tile-3 {
+  background: var(--antique-gold);
+}
+
+body .app-shell .arena-tile-1 {
+  background: #254a7a;
+}
+
+body .app-shell .arena-tile-2 {
+  background: #5d7ea8;
+}
+
+body .app-shell .engagement-page .eng-hero {
+  padding-block: clamp(80px, 10vw, 140px) clamp(70px, 8vw, 108px);
+}
+
+body .app-shell .engagement-page .eng-hero h1 {
+  max-width: 12ch;
+  font-size: clamp(3rem, 5.2vw, 5.3rem);
+  line-height: 0.98;
+}
+
+body .app-shell .engagement-page .eng-eyebrow,
+body .app-shell .engagement-page .eng-section-index {
+  color: var(--antique-gold);
+}
+
+body .app-shell .engagement-page .eng-eyebrow > span {
+  background: var(--antique-gold);
+}
+
+body .app-shell .eng-hero-lede,
+body .app-shell .engagement-page .eng-hero-copy > p:not(.eng-eyebrow) {
+  color: var(--silver-blue);
+}
+
+body .app-shell .eng-text-link,
+body .app-shell .eng-hero-actions .eng-text-link {
+  color: var(--light-gold);
+}
+
+body .app-shell .engagement-page > section:not(.eng-hero) {
+  background-color: #0d1730;
+  color: var(--warm-white);
+}
+
+body .app-shell .journey-builder-section,
+body .app-shell .contact-form-section,
+body .app-shell .college-benefits,
+body .app-shell .college-themes,
+body .app-shell .speakup-workspace,
+body .app-shell .campus-why,
+body .app-shell .campus-faq-section,
+body .app-shell .brands-collaboration,
+body .app-shell .about-page > section:not(:first-child) {
+  background-color: #0d1730;
+  color: var(--warm-white);
+}
+
+body .app-shell .journey-form,
+body .app-shell .journey-results,
+body .app-shell .journey-result-card,
+body .app-shell .college-benefit,
+body .app-shell .contact-form,
+body .app-shell .contact-summary,
+body .app-shell .campus-faq-item,
+body .app-shell .brand-theme,
+body .app-shell .opportunity-search,
+body .app-shell .opportunity-card,
+body .app-shell .initiative-card,
+body .app-shell .core-value-card {
+  border-color: rgba(199, 210, 224, 0.18);
+  background: #111e3b;
+  color: var(--warm-white);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+}
+
+body .app-shell :is(.journey-choice-group legend, .journey-results p, .journey-result-card p, .contact-form label, .contact-form input, .contact-form textarea, .contact-form select, .opportunity-search input) {
+  color: var(--silver-blue);
+}
+
+body .app-shell :is(.journey-choice, .eng-reset-button, .opportunity-filter-button) {
+  border-color: rgba(199, 210, 224, 0.24);
+  background: rgba(8, 14, 33, 0.62);
+  color: var(--silver-blue);
+}
+
+body .app-shell :is(.journey-choice.is-selected, .journey-choice:hover, .opportunity-filter-button.is-active) {
+  border-color: var(--antique-gold);
+  background: rgba(212, 176, 106, 0.14);
+  color: var(--light-gold);
+}
+
+body .app-shell :is(.contact-form input, .contact-form textarea, .contact-form select, .portfolio-form input, .portfolio-form textarea) {
+  border-color: rgba(199, 210, 224, 0.22);
+  border-radius: 0;
+  background: #080e21;
+  color: var(--warm-white);
+}
+
+body .app-shell :is(.contact-form input, .contact-form textarea, .contact-form select, .portfolio-form input, .portfolio-form textarea)::placeholder {
+  color: #8393ac;
+}
+
+body .app-shell :is(.contact-form input, .contact-form textarea, .contact-form select, .portfolio-form input, .portfolio-form textarea):focus {
+  border-color: var(--antique-gold);
+  outline-color: var(--antique-gold);
+}
+
+body .app-shell .contact-delivery-note,
+body .app-shell .journey-rules-note,
+body .app-shell .contact-copy-status {
+  color: var(--silver-blue);
+}
+
+body .app-shell .placeholder-inner h1 {
+  color: var(--warm-white);
+}
+
+body .app-shell .placeholder-description,
+body .app-shell .placeholder-note {
+  color: var(--silver-blue);
+}
+
+body .app-shell .community-archive-callout {
+  padding-block: clamp(56px, 8vw, 100px);
+  border-top: 1px solid rgba(212, 176, 106, 0.26);
+  background: #111e3b;
+}
+
+body .app-shell .community-archive-callout-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 34px;
+}
+
+body .app-shell .community-archive-callout-inner > div {
+  max-width: 650px;
+}
+
+body .app-shell .community-archive-callout h2 {
+  margin-bottom: 12px;
+}
+
+body .app-shell .feature-page {
+  min-height: 70vh;
+}
+
+body .app-shell .feature-hero {
+  position: relative;
+  display: flex;
+  min-height: 510px;
+  align-items: center;
+  overflow: hidden;
+  padding-block: clamp(74px, 9vw, 120px);
+  border-bottom: 1px solid rgba(212, 176, 106, 0.22);
+  background:
+    radial-gradient(ellipse at 89% 45%, rgba(37, 74, 122, 0.38), transparent 38%),
+    linear-gradient(125deg, #0a1026, #111e3b 76%);
+}
+
+body .app-shell .feature-hero::after {
+  position: absolute;
+  top: 50%;
+  right: -120px;
+  width: min(43vw, 570px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(212, 176, 106, 0.17);
+  border-radius: 50%;
+  box-shadow: 0 0 0 34px rgba(212, 176, 106, 0.025), 0 0 0 80px rgba(212, 176, 106, 0.018);
+  content: '';
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+body .app-shell .feature-hero-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  align-items: end;
+  grid-template-columns: minmax(0, 1.3fr) minmax(220px, 0.7fr);
+  gap: clamp(40px, 8vw, 120px);
+}
+
+body .app-shell .feature-hero-copy {
+  max-width: 760px;
+}
+
+body .app-shell .feature-eyebrow,
+body .app-shell .feature-kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 18px;
+  color: var(--antique-gold);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+body .app-shell .feature-hero h1 {
+  max-width: 12ch;
+  margin: 0 0 21px;
+  font-size: clamp(3.2rem, 6.3vw, 6rem);
+  font-weight: 600;
+  line-height: 0.94;
+}
+
+body .app-shell .feature-hero-copy > p:not(.feature-eyebrow) {
+  max-width: 600px;
+  margin: 0;
+  color: var(--silver-blue);
+  font-size: 1.02rem;
+  line-height: 1.8;
+}
+
+body .app-shell .feature-hero-aside {
+  max-width: 270px;
+  justify-self: end;
+  padding: 20px 0 6px 19px;
+  border-left: 1px solid var(--antique-gold);
+}
+
+body .app-shell .feature-hero-aside span,
+body .app-shell .portfolio-aside > span {
+  color: var(--light-gold);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+body .app-shell .feature-hero-aside p,
+body .app-shell .portfolio-aside p {
+  margin: 11px 0 0;
+  color: var(--silver-blue);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+body .app-shell .feature-text-link {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 9px;
+  margin-top: 23px;
+  color: var(--light-gold);
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: gap 180ms ease, color 180ms ease;
+}
+
+body .app-shell .feature-text-link:hover {
+  gap: 13px;
+  color: var(--warm-white);
+}
+
+body .app-shell .archive-content,
+body .app-shell .builder-lab-entries,
+body .app-shell .portfolio-workspace,
+body .app-shell .streak-workspace,
+body .app-shell .leadership-content,
+body .app-shell .access-content {
+  padding-block: clamp(65px, 8vw, 112px);
+  background: #0d1730;
+}
+
+body .app-shell .archive-toolbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 16px;
+}
+
+body .app-shell .archive-toolbar h2,
+body .app-shell .portfolio-form-heading h2 {
+  margin: 0;
+  font-size: clamp(2.1rem, 4vw, 3.35rem);
+}
+
+body .app-shell .archive-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+body .app-shell .archive-filters button {
+  min-height: 39px;
+  padding: 0 14px;
+  border: 1px solid rgba(199, 210, 224, 0.24);
+  border-radius: 0;
+  background: transparent;
+  color: var(--silver-blue);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.76rem;
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+body .app-shell .archive-filters button:hover,
+body .app-shell .archive-filters button.is-selected {
+  border-color: var(--antique-gold);
+  background: rgba(212, 176, 106, 0.12);
+  color: var(--light-gold);
+}
+
+body .app-shell .archive-result-count {
+  margin: 0 0 26px;
+  color: #8999b2;
+  font-size: 0.74rem;
+}
+
+body .app-shell .archive-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px 22px;
+}
+
+body .app-shell .archive-card {
+  min-width: 0;
+}
+
+body .app-shell .archive-card-image {
+  position: relative;
+  aspect-ratio: 1.28;
+  overflow: hidden;
+  border: 1px solid rgba(212, 176, 106, 0.21);
+  background: #111e3b;
+}
+
+body .app-shell .archive-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.78);
+  transition: transform 650ms var(--ease-cinematic), filter 450ms ease;
+}
+
+body .app-shell .archive-card:hover .archive-card-image img {
+  transform: scale(1.035);
+  filter: saturate(0.96);
+}
+
+body .app-shell .archive-card-image span {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 6px 9px;
+  background: rgba(10, 16, 38, 0.84);
+  color: var(--light-gold);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+}
+
+body .app-shell .archive-card-copy {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 13px;
+  border-bottom: 1px solid rgba(199, 210, 224, 0.15);
+}
+
+body .app-shell .archive-card-copy h3 {
+  margin: 0 0 11px;
+  font-size: 1.42rem;
+}
+
+body .app-shell .archive-card-copy p {
+  margin: 0 0 11px;
+  color: #95a4bb;
+  font-size: 0.66rem;
+  line-height: 1.5;
+  text-align: right;
+}
+
+body .app-shell .archive-note,
+body .app-shell .streak-boundary,
+body .app-shell .access-note {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 35px;
+  padding: 17px 19px;
+  border-left: 2px solid var(--antique-gold);
+  background: rgba(20, 43, 82, 0.45);
+}
+
+body .app-shell .archive-note svg,
+body .app-shell .streak-boundary svg,
+body .app-shell .access-note svg {
+  flex: 0 0 auto;
+  color: var(--light-gold);
+}
+
+body .app-shell .archive-note p,
+body .app-shell .streak-boundary p,
+body .app-shell .access-note p {
+  margin: 0;
+  color: var(--silver-blue);
+  font-size: 0.82rem;
+}
+
+body .app-shell .builder-lab-index {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 17px 14px;
+  justify-self: end;
+  padding: 24px 0 10px 24px;
+  border-left: 1px solid rgba(212, 176, 106, 0.5);
+}
+
+body .app-shell .builder-lab-index span:nth-child(odd) {
+  color: var(--antique-gold);
+  font-size: 0.72rem;
+}
+
+body .app-shell .builder-lab-index span:nth-child(even) {
+  color: var(--silver-blue);
+  font-size: 0.69rem;
+  letter-spacing: 0.12em;
+}
+
+body .app-shell .builder-lab-entries {
+  padding-block: 0;
+}
+
+body .app-shell .builder-lab-entry {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) minmax(240px, 0.72fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 55px);
+  padding-block: clamp(44px, 6vw, 78px);
+  border-bottom: 1px solid rgba(199, 210, 224, 0.17);
+}
+
+body .app-shell .builder-lab-entry-number {
+  align-self: start;
+  color: var(--antique-gold);
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+}
+
+body .app-shell .builder-lab-entry-heading svg,
+body .app-shell .builder-blueprint-mark {
+  margin-bottom: 15px;
+  color: var(--light-gold);
+}
+
+body .app-shell .builder-blueprint-mark {
+  display: block;
+  width: 28px;
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+body .app-shell .builder-lab-entry-heading .feature-kicker {
+  margin-bottom: 8px;
+}
+
+body .app-shell .builder-lab-entry-heading h2 {
+  max-width: 15ch;
+  margin: 0;
+  font-size: clamp(2rem, 3.4vw, 3.5rem);
+  line-height: 1.02;
+}
+
+body .app-shell .builder-lab-entry-copy p {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.85;
+}
+
+body .app-shell .feature-disclaimer {
+  padding-block: 19px;
+  background: #080e21;
+}
+
+body .app-shell .feature-disclaimer p {
+  margin: 0;
+  color: #9aabc1;
+  font-size: 0.78rem;
+}
+
+body .app-shell .feature-disclaimer strong {
+  color: var(--light-gold);
+}
+
+body .app-shell .portfolio-hero {
+  min-height: 460px;
+}
+
+body .app-shell .portfolio-hero .feature-hero-layout {
+  align-items: center;
+}
+
+body .app-shell .portfolio-aside {
+  max-width: 220px;
+  justify-self: end;
+}
+
+body .app-shell .portfolio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(42px, 7vw, 100px);
+}
+
+body .app-shell .portfolio-form {
+  display: grid;
+  gap: 19px;
+}
+
+body .app-shell .portfolio-form-heading {
+  margin-bottom: 5px;
+}
+
+body .app-shell .portfolio-form label {
+  display: grid;
+  gap: 8px;
+  color: var(--silver-blue);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+body .app-shell .portfolio-form input,
+body .app-shell .portfolio-form textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 13px;
+  border: 1px solid rgba(199, 210, 224, 0.22);
+  border-radius: 0;
+  background: #080e21;
+  color: var(--warm-white);
+  font: inherit;
+  font-size: 0.86rem;
+}
+
+body .app-shell .portfolio-form textarea {
+  min-height: 124px;
+  resize: vertical;
+}
+
+body .app-shell .portfolio-preview {
+  align-self: start;
+  min-height: 450px;
+  padding: clamp(23px, 4vw, 38px);
+  border: 1px solid rgba(212, 176, 106, 0.35);
+  background:
+    linear-gradient(145deg, rgba(20, 43, 82, 0.6), transparent 58%),
+    #080e21;
+}
+
+body .app-shell .portfolio-preview h2 {
+  margin: 0 0 28px;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+}
+
+body .app-shell .portfolio-draft,
+body .app-shell .portfolio-empty {
+  min-height: 150px;
+  white-space: pre-line;
+  color: var(--warm-white);
+  font-size: 1.02rem;
+  line-height: 1.8;
+}
+
+body .app-shell .portfolio-empty {
+  color: #8393ac;
+  font-style: italic;
+}
+
+body .app-shell .feature-action,
+body .app-shell .feature-secondary-action {
+  display: inline-flex;
+  min-height: 45px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 15px;
+  border: 1px solid var(--antique-gold);
+  border-radius: 0;
+  background: var(--antique-gold);
+  color: var(--deep-space-navy);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.79rem;
+  font-weight: 700;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+body .app-shell .feature-action:hover {
+  transform: translateY(-2px);
+  background: var(--light-gold);
+}
+
+body .app-shell .feature-secondary-action {
+  border-color: rgba(199, 210, 224, 0.27);
+  background: transparent;
+  color: var(--silver-blue);
+}
+
+body .app-shell .portfolio-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+body .app-shell .portfolio-copy-status,
+body .app-shell .streak-status {
+  min-height: 1.5em;
+  margin: 11px 0 0;
+  color: var(--light-gold);
+  font-size: 0.75rem;
+}
+
+body .app-shell .portfolio-boundary {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  margin-top: 27px;
+  padding-top: 17px;
+  border-top: 1px solid rgba(199, 210, 224, 0.16);
+}
+
+body .app-shell .portfolio-boundary svg {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  color: var(--antique-gold);
+}
+
+body .app-shell .portfolio-boundary p {
+  margin: 0;
+  color: #99a9c0;
+  font-size: 0.75rem;
+}
+
+body .app-shell .streak-hero {
+  min-height: 580px;
+}
+
+body .app-shell .streak-orbit {
+  display: flex;
+  width: min(29vw, 290px);
+  aspect-ratio: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+  border: 1px solid rgba(212, 176, 106, 0.68);
+  border-radius: 50%;
+  box-shadow: 0 0 0 20px rgba(212, 176, 106, 0.045), 0 0 0 52px rgba(212, 176, 106, 0.022);
+}
+
+body .app-shell .streak-orbit span,
+body .app-shell .streak-orbit small {
+  color: var(--antique-gold);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+}
+
+body .app-shell .streak-orbit strong {
+  margin-block: 3px;
+  color: var(--warm-white);
+  font-family: var(--font-heading);
+  font-size: clamp(4rem, 7vw, 6.2rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+body .app-shell .streak-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.75fr) minmax(0, 1.25fr);
+  gap: 45px 70px;
+}
+
+body .app-shell .streak-progress h2 {
+  margin: 0 0 12px;
+  font-size: clamp(2.25rem, 4vw, 3.6rem);
+}
+
+body .app-shell .streak-progress > p:not(.feature-kicker):not(.streak-status) {
+  max-width: 410px;
+  line-height: 1.8;
+}
+
+body .app-shell .streak-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+body .app-shell .streak-concepts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(212, 176, 106, 0.38);
+}
+
+body .app-shell .streak-concepts article {
+  padding: 20px 17px 0 0;
+}
+
+body .app-shell .streak-concepts article + article {
+  padding-left: 17px;
+  border-left: 1px solid rgba(199, 210, 224, 0.17);
+}
+
+body .app-shell .streak-concepts article > span {
+  color: var(--antique-gold);
+  font-size: 0.69rem;
+}
+
+body .app-shell .streak-concepts h3 {
+  margin: 12px 0 9px;
+  font-size: 1.6rem;
+}
+
+body .app-shell .streak-concepts p {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.7;
+}
+
+body .app-shell .streak-boundary {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+body .app-shell .leadership-hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(212, 176, 106, 0.22);
+  background:
+    linear-gradient(90deg, rgba(10, 16, 38, 0.96), rgba(10, 16, 38, 0.28)),
+    radial-gradient(ellipse at 75% 47%, rgba(37, 74, 122, 0.45), transparent 44%),
+    #0a1026;
+}
+
+body .app-shell .leadership-hero-layout {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr);
+  gap: 50px;
+}
+
+body .app-shell .leadership-hero-layout > div:first-child {
+  max-width: 740px;
+}
+
+body .app-shell .leadership-hero h1 {
+  max-width: 11ch;
+  margin: 0 0 23px;
+  font-size: clamp(3.3rem, 6.3vw, 6rem);
+  line-height: 0.94;
+}
+
+body .app-shell .leadership-hero-layout > div:first-child > p:last-child {
+  max-width: 560px;
+  line-height: 1.8;
+}
+
+body .app-shell .leadership-seal {
+  display: flex;
+  width: min(25vw, 270px);
+  aspect-ratio: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+  border: 1px solid rgba(212, 176, 106, 0.64);
+  outline: 1px solid rgba(212, 176, 106, 0.26);
+  outline-offset: 12px;
+  color: var(--light-gold);
+  text-align: center;
+}
+
+body .app-shell .leadership-seal span,
+body .app-shell .leadership-seal small {
+  font-size: 0.59rem;
+  letter-spacing: 0.17em;
+}
+
+body .app-shell .leadership-seal strong {
+  margin-block: 4px;
+  color: var(--warm-white);
+  font-family: var(--font-heading);
+  font-size: 3.8rem;
+  font-weight: 500;
+}
+
+body .app-shell .leadership-content-layout,
+body .app-shell .access-content-layout {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.75fr) minmax(0, 1.25fr);
+  gap: clamp(40px, 8vw, 120px);
+}
+
+body .app-shell .leadership-statement h2,
+body .app-shell .access-content-layout h2 {
+  max-width: 11ch;
+  margin: 0;
+  font-size: clamp(2.6rem, 4.5vw, 4.4rem);
+  line-height: 0.98;
+}
+
+body .app-shell .leadership-detail {
+  max-width: 610px;
+}
+
+body .app-shell .leadership-detail > svg,
+body .app-shell .admin-boundary > svg {
+  margin-bottom: 14px;
+  color: var(--antique-gold);
+}
+
+body .app-shell .leadership-detail p,
+body .app-shell .admin-boundary p {
+  font-size: 0.94rem;
+  line-height: 1.85;
+}
+
+body .app-shell .access-hero {
+  padding-block: clamp(85px, 11vw, 145px);
+  border-bottom: 1px solid rgba(212, 176, 106, 0.22);
+  background:
+    radial-gradient(ellipse at 86% 32%, rgba(37, 74, 122, 0.4), transparent 36%),
+    #0a1026;
+}
+
+body .app-shell .access-hero-layout {
+  max-width: 850px;
+}
+
+body .app-shell .access-emblem {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 24px;
+  place-items: center;
+  border: 1px solid rgba(212, 176, 106, 0.62);
+  color: var(--light-gold);
+}
+
+body .app-shell .access-hero h1 {
+  max-width: 12ch;
+  margin: 0 0 22px;
+  font-size: clamp(3.1rem, 6vw, 5.8rem);
+  line-height: 0.95;
+}
+
+body .app-shell .access-hero-layout > p:last-child {
+  max-width: 650px;
+  line-height: 1.8;
+}
+
+body .app-shell .access-requirements {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body .app-shell .access-requirements li {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 16px;
+  padding: 19px 0;
+  border-bottom: 1px solid rgba(199, 210, 224, 0.18);
+}
+
+body .app-shell .access-requirements li > span {
+  color: var(--antique-gold);
+  font-size: 0.76rem;
+}
+
+body .app-shell .access-requirements strong {
+  color: var(--warm-white);
+  font-size: 0.9rem;
+}
+
+body .app-shell .access-requirements p {
+  margin: 5px 0 0;
+  font-size: 0.8rem;
+}
+
+body .app-shell .access-note {
+  flex-wrap: wrap;
+  margin-top: 43px;
+}
+
+body .app-shell .access-note .feature-text-link {
+  margin: 0 0 0 auto;
+}
+
+body .app-shell .admin-boundary {
+  max-width: 620px;
+  padding: 29px;
+  border: 1px solid rgba(212, 176, 106, 0.3);
+  background: rgba(8, 14, 33, 0.45);
+}
+
+@media (max-width: 1180px) {
+  :root {
+    --sidebar-width: 252px;
+  }
+
+  body .app-shell .container {
+    width: min(var(--container-width), calc(100% - 64px));
+  }
+
+  body .app-shell .hero-layout,
+  body .app-shell .eng-hero-grid,
+  body .app-shell .campus-hero-grid,
+  body .app-shell .colleges-hero-grid,
+  body .app-shell .brands-hero-grid,
+  body .app-shell .contact-hero-grid,
+  body .app-shell .speakup-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body .app-shell .hero-layout {
+    min-height: 0;
+  }
+
+  body .app-shell .hero-visual-wrap {
+    width: min(100%, 700px);
+    justify-self: start;
+  }
+
+  body .app-shell .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body .app-shell .archive-card-copy {
+    display: block;
+  }
+
+  body .app-shell .archive-card-copy p {
+    text-align: left;
+  }
+}
+
+@media (max-width: 980px) {
+  :root {
+    --sidebar-width: 300px;
+  }
+
+  body .app-shell .app-main-column {
+    margin-left: 0;
+    padding-top: 65px;
+  }
+
+  body .app-shell .site-header {
+    width: min(var(--sidebar-width), 88vw);
+    padding-top: 25px;
+    transform: translateX(-105%);
+    transition: transform 240ms var(--ease-cinematic);
+  }
+
+  body .app-shell .site-header.is-open {
+    transform: translateX(0);
+  }
+
+  .mobile-topbar {
+    position: fixed;
+    z-index: 58;
+    top: 0;
+    right: 0;
+    left: 0;
+    display: flex;
+    height: 65px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+    border-bottom: 1px solid rgba(212, 176, 106, 0.24);
+    background: rgba(8, 14, 33, 0.94);
+    backdrop-filter: blur(15px);
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+    min-width: 84px;
+    min-height: 44px;
+    align-items: center;
+    gap: 9px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--light-gold);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+
+  .mobile-wordmark {
+    color: var(--warm-white);
+    font-family: var(--font-heading);
+    font-size: 1.55rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .mobile-wordmark span {
+    color: var(--light-gold);
+  }
+
+  .sidebar-backdrop:not([hidden]) {
+    position: fixed;
+    z-index: 59;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: rgba(2, 6, 18, 0.72);
+    cursor: pointer;
+  }
+
+  body .app-shell .site-header {
+    z-index: 60;
+  }
+
+  body .app-shell .home-hero {
+    min-height: auto;
+    padding-block: 82px 85px;
+  }
+
+  body .app-shell .hero-layout {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body .app-shell .hero-visual-wrap {
+    width: min(100%, 700px);
+    justify-self: start;
+  }
+
+  body .app-shell .home-hero-photo .editorial-photo-frame {
+    aspect-ratio: 1.35;
+  }
+
+  body .app-shell .hero-scroll {
+    display: none;
+  }
+
+  body .app-shell .archive-toolbar {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  body .app-shell .archive-filters {
+    width: 100%;
+  }
+
+  body .app-shell .builder-lab-entry {
+    grid-template-columns: 50px minmax(0, 1fr);
+  }
+
+  body .app-shell .builder-lab-entry-copy {
+    grid-column: 2;
+  }
+
+  body .app-shell .official-builder-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  body .app-shell .container {
+    width: min(var(--container-width), calc(100% - 42px));
+  }
+
+  body .app-shell .footer-main {
+    grid-template-columns: 1fr;
+    gap: 27px;
+    padding-block: 43px 34px;
+  }
+
+  body .app-shell .hero-layout,
+  body .app-shell .mission-layout,
+  body .app-shell .opportunity-heading,
+  body .app-shell .initiatives-layout,
+  body .app-shell .official-speaking-layout,
+  body .app-shell .official-arena-layout,
+  body .app-shell .official-circle-layout,
+  body .app-shell .official-updates-layout,
+  body .app-shell .official-leadership-layout,
+  body .app-shell .college-chapter-layout,
+  body .app-shell .eng-hero-grid,
+  body .app-shell .campus-hero-grid,
+  body .app-shell .colleges-hero-grid,
+  body .app-shell .brands-hero-grid,
+  body .app-shell .contact-hero-grid,
+  body .app-shell .speakup-hero-inner,
+  body .app-shell .feature-hero-layout,
+  body .app-shell .portfolio-layout,
+  body .app-shell .streak-layout,
+  body .app-shell .leadership-hero-layout,
+  body .app-shell .leadership-content-layout,
+  body .app-shell .access-content-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body .app-shell .mission-layout {
+    gap: 30px;
+  }
+
+  body .app-shell .home-hero h1 {
+    font-size: clamp(3.15rem, 12vw, 5rem);
+  }
+
+  body .app-shell .home-page .hero-copy h1 {
+    font-size: clamp(3.15rem, 10.5vw, 4.8rem);
+  }
+  body .app-shell .engagement-page .eng-hero {
+    padding-block: 70px 72px;
+  }
+
+  body .app-shell .engagement-page .eng-hero h1 {
+    font-size: clamp(2.8rem, 11vw, 4.7rem);
+  }
+
+  body .app-shell .feature-hero {
+    min-height: 440px;
+    padding-block: 72px;
+  }
+
+  body .app-shell .feature-hero h1,
+  body .app-shell .leadership-hero h1,
+  body .app-shell .access-hero h1 {
+    font-size: clamp(2.9rem, 11vw, 4.8rem);
+  }
+
+  body .app-shell .feature-hero-aside,
+  body .app-shell .portfolio-aside,
+  body .app-shell .builder-lab-index {
+    justify-self: start;
+  }
+
+  body .app-shell .archive-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 15px;
+  }
+
+  body .app-shell .archive-card-copy h3 {
+    font-size: 1.28rem;
+  }
+
+  body .app-shell .archive-card-copy p {
+    font-size: 0.64rem;
+  }
+
+  body .app-shell .portfolio-preview {
+    min-height: 360px;
+  }
+
+  body .app-shell .official-builder-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body .app-shell .streak-orbit,
+  body .app-shell .leadership-seal {
+    width: min(55vw, 250px);
+    justify-self: start;
+    margin: 22px 0 12px 14px;
+  }
+
+  body .app-shell .streak-concepts {
+    grid-template-columns: 1fr;
+  }
+
+  body .app-shell .streak-concepts article,
+  body .app-shell .streak-concepts article + article {
+    padding: 17px 0;
+    border-bottom: 1px solid rgba(199, 210, 224, 0.17);
+    border-left: 0;
+  }
+
+  body .app-shell .streak-boundary {
+    grid-column: auto;
+  }
+
+  body .app-shell .access-note .feature-text-link {
+    width: 100%;
+    margin-left: 31px;
+  }
+
+  body .app-shell .builder-lab-entry {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  body .app-shell .builder-lab-entry-number {
+    font-size: 1.8rem;
+  }
+
+}
+
+@media (max-width: 440px) {
+  .mobile-topbar {
+    padding-inline: 16px;
+  }
+
+  body .app-shell .container {
+    width: calc(100% - 36px);
+  }
+
+  body .app-shell .home-hero {
+    padding-top: 63px;
+  }
+
+  body .app-shell .home-hero h1 {
+    font-size: clamp(2.85rem, 13vw, 3.75rem);
+  }
+
+  body .app-shell .home-page .hero-copy h1 {
+    font-size: clamp(2.85rem, 12vw, 3.75rem);
+  }
+  body .app-shell .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  body .app-shell .hero-actions .button-link {
+    justify-content: center;
+  }
+
+  body .app-shell .archive-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body .app-shell .archive-card-image {
+    aspect-ratio: 1.42;
+  }
+
+  body .app-shell .archive-filters {
+    gap: 6px;
+  }
+
+  body .app-shell .archive-filters button {
+    min-height: 36px;
+    padding-inline: 10px;
+    font-size: 0.7rem;
+  }
+
+  body .app-shell .archive-card-copy {
+    display: flex;
+    align-items: baseline;
+  }
+
+  body .app-shell .archive-card-copy p {
+    max-width: 45%;
+    text-align: right;
+  }
+
+  body .app-shell .portfolio-preview {
+    padding: 20px;
+  }
+
+  body .app-shell .feature-disclaimer p,
+  body .app-shell .archive-note p,
+  body .app-shell .streak-boundary p,
+  body .app-shell .access-note p {
+    font-size: 0.72rem;
+  }
+
+  body .app-shell .footer-bottom {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .app-shell *,
+  body .app-shell *::before,
+  body .app-shell *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body .app-shell #main-content :is(
+  .home-page,
+  .about-page,
+  .opportunities-page,
+  .initiatives-page,
+  .community-page,
+  .engagement-page,
+  .feature-page
+) {
+  background-color: var(--deep-space-navy);
+  background-image:
+    radial-gradient(circle at 22px 31px, rgba(240, 215, 154, 0.32) 0.65px, transparent 1px),
+    radial-gradient(circle at 79px 107px, rgba(199, 210, 224, 0.22) 0.55px, transparent 1px),
+    radial-gradient(
+      ellipse 54% 34% at var(--galaxy-primary-position, 80% 18%),
+      rgba(37, 74, 122, var(--galaxy-nebula-opacity, 0.18)),
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 42% 31% at var(--galaxy-secondary-position, 15% 76%),
+      rgba(20, 43, 82, var(--galaxy-secondary-opacity, 0.3)),
+      transparent 72%
+    );
+  background-position: 0 0, 43px 31px, 0 0, 0 0;
+  background-repeat: repeat, repeat, no-repeat, no-repeat;
+  background-size: 173px 181px, 239px 227px, 100% 100%, 100% 100%;
+}
+
+body .app-shell #main-content .home-page {
+  --galaxy-primary-position: 79% 16%;
+  --galaxy-secondary-position: 14% 78%;
+  --galaxy-nebula-opacity: 0.2;
+  --galaxy-secondary-opacity: 0.32;
+  --galaxy-hero-opacity: 0.22;
+}
+
+body .app-shell #main-content .about-page {
+  --galaxy-primary-position: 18% 24%;
+  --galaxy-secondary-position: 86% 76%;
+  --galaxy-nebula-opacity: 0.15;
+  --galaxy-secondary-opacity: 0.26;
+  --galaxy-hero-opacity: 0.18;
+}
+
+body .app-shell #main-content .opportunities-page {
+  --galaxy-primary-position: 84% 66%;
+  --galaxy-secondary-position: 13% 17%;
+  --galaxy-nebula-opacity: 0.17;
+  --galaxy-secondary-opacity: 0.28;
+  --galaxy-hero-opacity: 0.2;
+}
+
+body .app-shell #main-content .initiatives-page {
+  --galaxy-primary-position: 17% 56%;
+  --galaxy-secondary-position: 84% 15%;
+  --galaxy-nebula-opacity: 0.16;
+  --galaxy-secondary-opacity: 0.28;
+  --galaxy-hero-opacity: 0.19;
+}
+
+body .app-shell #main-content .community-page {
+  --galaxy-primary-position: 77% 13%;
+  --galaxy-secondary-position: 20% 81%;
+  --galaxy-nebula-opacity: 0.18;
+  --galaxy-secondary-opacity: 0.32;
+  --galaxy-hero-opacity: 0.21;
+}
+
+body .app-shell #main-content .engagement-page {
+  --galaxy-primary-position: 85% 22%;
+  --galaxy-secondary-position: 12% 78%;
+  --galaxy-nebula-opacity: 0.14;
+  --galaxy-secondary-opacity: 0.26;
+  --galaxy-hero-opacity: 0.18;
+}
+
+body .app-shell #main-content .feature-page {
+  --galaxy-primary-position: 22% 20%;
+  --galaxy-secondary-position: 82% 78%;
+  --galaxy-nebula-opacity: 0.14;
+  --galaxy-secondary-opacity: 0.26;
+  --galaxy-hero-opacity: 0.18;
+}
+
+body .app-shell #main-content :is(
+  .home-hero,
+  .about-page > section:first-child,
+  .opportunity-hero,
+  .initiatives-hero,
+  .community-hero,
+  .engagement-page .eng-hero
+) {
+  background-color: var(--deep-space-navy);
+  background-image:
+    radial-gradient(circle at 27px 33px, rgba(240, 215, 154, 0.34) 0.65px, transparent 1px),
+    radial-gradient(circle at 101px 84px, rgba(199, 210, 224, 0.2) 0.55px, transparent 1px),
+    radial-gradient(
+      ellipse 64% 72% at var(--galaxy-primary-position, 82% 30%),
+      rgba(37, 74, 122, var(--galaxy-hero-opacity, 0.2)),
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 43% 55% at var(--galaxy-secondary-position, 4% 92%),
+      rgba(212, 176, 106, 0.045),
+      transparent 78%
+    ),
+    linear-gradient(112deg, rgba(10, 16, 38, 0.96), rgba(10, 16, 38, 0.55) 58%, rgba(10, 16, 38, 0.82));
+  background-position: 0 0, 37px 43px, 0 0, 0 0, 0 0;
+  background-repeat: repeat, repeat, no-repeat, no-repeat, no-repeat;
+  background-size: 169px 181px, 233px 227px, 100% 100%, 100% 100%, 100% 100%;
+}
+
+body .app-shell #main-content .home-page .hero-atmosphere {
+  background-color: var(--deep-space-navy);
+  background-image:
+    radial-gradient(circle at 22px 31px, rgba(240, 215, 154, 0.34) 0.65px, transparent 1px),
+    radial-gradient(circle at 101px 84px, rgba(199, 210, 224, 0.2) 0.55px, transparent 1px),
+    radial-gradient(ellipse at 4% 92%, rgba(212, 176, 106, 0.14), transparent 28%),
+    radial-gradient(ellipse at 67% 12%, rgba(37, 74, 122, 0.24), transparent 36%),
+    linear-gradient(112deg, #101827 0%, #111a2b 56%, #16243d 100%);
+  background-position: 0 0, 37px 43px, 0 0, 0 0, 0 0;
+  background-repeat: repeat, repeat, no-repeat, no-repeat, no-repeat;
+  background-size: 169px 181px, 233px 227px, 100% 100%, 100% 100%, 100% 100%;
+}
+
+/* Global safeguard: eliminate remaining white/light section & card backgrounds across all pages */
+body .app-shell #main-content :is(
+  section,
+  .about-mission,
+  .about-vision,
+  .about-ecosystem,
+  .about-value-card,
+  .about-experience-card,
+  .community-pillars,
+  .community-participation,
+  .community-pillar-card,
+  .participation-path-card,
+  .community-journey-step,
+  .initiative-philosophy,
+  .initiative-progression,
+  .initiative-audience-card,
+  .initiative-illustrative,
+  .opportunity-controls,
+  .opportunity-list,
+  .opportunity-how,
+  .opportunity-cta,
+  .speakup-practice,
+  .speakup-assessment,
+  .speakup-reflection,
+  .speakup-topic-display,
+  .speakup-prompt-panel,
+  .speakup-timer-panel,
+  .journey-builder-section,
+  .campus-connect-section,
+  .colleges-section,
+  .brands-section,
+  .contact-section
+) {
+  background-color: transparent;
+  color: var(--warm-white);
+}
+
+body .app-shell #main-content :is(
+  .about-value-card,
+  .about-experience-card,
+  .community-pillar-card,
+  .participation-path-card,
+  .initiative-audience-card,
+  .community-journey-detail,
+  .initiative-stage-detail,
+  .concept-label,
+  .highlight-visual-core,
+  .speakup-topic-display,
+  .speakup-reflection,
+  .speakup-feedback-card
+) {
+  background: linear-gradient(145deg, rgba(17, 30, 59, 0.96), rgba(10, 16, 38, 0.92));
+  border-color: rgba(199, 210, 224, 0.18);
+  color: var(--warm-white);
+}
+
+body .app-shell #main-content :is(.journey-detail-index, .initiative-stage-detail-number) {
+  color: var(--light-gold);
+}
+
+body .app-shell #main-content :is(.community-journey-detail, .initiative-stage-detail) {
+  border-left: 3px solid var(--antique-gold);
+}
+
+body .app-shell #main-content :is(.community-journey-detail, .initiative-stage-detail) h3 {
+  color: var(--warm-white);
+}
+
+body .app-shell #main-content :is(.community-journey-detail, .initiative-stage-detail) p {
+  color: var(--silver-blue);
+}
+
+body .app-shell #main-content :is(
+  .about-page,
+  .community-page,
+  .initiatives-page,
+  .opportunities-page,
+  .engagement-page,
+  .home-page
+) :is(h1, h2, h3, h4, strong) {
+  color: var(--warm-white);
+}
+
+body .app-shell #main-content :is(
+  .about-page,
+  .community-page,
+  .initiatives-page,
+  .opportunities-page,
+  .engagement-page,
+  .home-page
+) :is(p, li, dt, dd, label, legend) {
+  color: var(--silver-blue);
+}
+
+body .app-shell #main-content .button-link {
+  color: var(--deep-space-navy);
+}
+
+/* SpeakUp Studio voice input & live feedback panel */
+body .app-shell .speakup-voice-panel {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid rgba(199, 210, 224, 0.2);
+  background: rgba(8, 14, 33, 0.72);
+  display: grid;
+  gap: 14px;
+}
+
+body .app-shell .speakup-voice-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+body .app-shell .speakup-voice-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid rgba(212, 176, 106, 0.45);
+  color: var(--light-gold);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body .app-shell .speakup-voice-badge.is-listening {
+  border-color: #f87171;
+  color: #fca5a5;
+}
+
+body .app-shell .speakup-transcript-box {
+  min-height: 92px;
+  padding: 14px;
+  border: 1px solid rgba(199, 210, 224, 0.18);
+  background: #0a1026;
+  color: var(--warm-white);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+body .app-shell .speakup-transcript-input {
+  width: 100%;
+  min-height: 92px;
+  padding: 14px;
+  border: 1px solid rgba(199, 210, 224, 0.24);
+  background: #0a1026;
+  color: var(--warm-white);
+  font: inherit;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  resize: vertical;
+}
+
+body .app-shell .speakup-feedback-card {
+  margin-top: 20px;
+  padding: 22px;
+  border: 1px solid rgba(212, 176, 106, 0.35);
+  display: grid;
+  gap: 14px;
+}
+
+body .app-shell .speakup-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+body .app-shell .speakup-metric {
+  padding: 12px 14px;
+  border: 1px solid rgba(199, 210, 224, 0.16);
+  background: rgba(8, 14, 33, 0.72);
+}
+
+body .app-shell .speakup-metric span {
+  display: block;
+  color: var(--color-subtle);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body .app-shell .speakup-metric strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--light-gold);
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+@media (max-width: 760px) {
+  body .app-shell .speakup-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Fix screenshot-reported white boxes, light ribbons, and overlapping Ecosystem rows */
+body .app-shell #main-content .initiatives-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+}
+
+body .app-shell #main-content .ecosystem-home-grid,
+body .app-shell #main-content .ecosystem-home-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 28px;
+}
+
+body .app-shell #main-content .ecosystem-home-row {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: start;
+  gap: 14px 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(199, 210, 224, 0.18);
+}
+
+body .app-shell #main-content .ecosystem-home-link {
+  grid-column: 3;
+  justify-self: start;
+  white-space: nowrap;
+  position: static;
+  margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+  body .app-shell #main-content .ecosystem-home-grid,
+  body .app-shell #main-content .ecosystem-home-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* About page hero white overlay & grey bottom ribbon */
+body .app-shell #main-content .about-hero-copy,
+body .app-shell #main-content .about-hero-content,
+body .app-shell #main-content .about-hero-panel,
+body .app-shell #main-content .about-hero-card {
+  background: transparent;
+  box-shadow: none;
+  color: var(--warm-white);
+}
+
+body .app-shell #main-content .about-hero-copy h1,
+body .app-shell #main-content .about-hero-copy h1 span,
+body .app-shell #main-content .about-hero-copy a {
+  color: var(--warm-white);
+}
+
+body .app-shell #main-content .about-hero-copy p {
+  color: var(--silver-blue);
+}
+
+body .app-shell #main-content .about-hero-copy a {
+  color: var(--light-gold);
+}
+
+body .app-shell #main-content :is(
+  .about-hero-strip,
+  .about-hero-ribbon,
+  .about-hero-marquee,
+  .about-hero-meta,
+  .about-pillars-strip
+) {
+  background: rgba(8, 14, 33, 0.88);
+  border-block: 1px solid rgba(199, 210, 224, 0.16);
+  color: var(--silver-blue);
+}
+
+/* Initiatives / Ecosystem white disclaimer boxes & white circular icons */
+body .app-shell #main-content :is(
+  .initiatives-note,
+  .initiative-note,
+  .initiative-theme-note,
+  .illustrative-note,
+  .illustrative-disclaimer,
+  .illustrative-initiative-disclaimer,
+  .concept-note,
+  .community-note,
+  .about-note,
+  .experiences-note,
+  .about-experiences-note,
+  .about-experiences-disclaimer
+) {
+  background: rgba(17, 30, 59, 0.92);
+  border: 1px solid rgba(199, 210, 224, 0.18);
+  border-left: 3px solid var(--antique-gold);
+  color: var(--silver-blue);
+}
+
+/* Live Projects / Opportunities card white top strip -> dark navy + gold */
+body .app-shell #main-content :is(
+  .opportunity-card-visual,
+  .opportunity-card-media,
+  .opportunity-card-banner,
+  .opportunity-card-header-visual
+) {
+  background:
+    radial-gradient(ellipse at 90% 10%, rgba(212, 176, 106, 0.18), transparent 48%),
+    linear-gradient(135deg, #111e3b, #0a1026);
+  border-bottom: 1px solid rgba(212, 176, 106, 0.25);
+  color: var(--light-gold);
+}
+
+body .app-shell #main-content :is(
+  .opportunity-card-visual,
+  .opportunity-card-media,
+  .opportunity-card-banner
+) :is(svg, span, small, p) {
+  color: var(--light-gold);
+}
+
+/* Campus Connect & For Colleges white icon badges -> dark navy + gold */
+body .app-shell #main-content :is(
+  .campus-why-icon,
+  .campus-way-icon,
+  .campus-card-icon,
+  .college-theme-icon,
+  .college-benefit-icon,
+  .brand-possibility-icon,
+  .pathway-icon,
+  .experience-icon-wrap
+) {
+  background: rgba(212, 176, 106, 0.12);
+  border: 1px solid rgba(212, 176, 106, 0.42);
+  color: var(--light-gold);
+}
+
+/* Campus Connect large 'C' chapter monogram -> gold */
+body .app-shell #main-content :is(
+  .campus-node-mark,
+  .campus-chapter-mark,
+  .campus-monogram,
+  .campus-visual-mark,
+  .campus-connection-visual > span
+) {
+  color: var(--light-gold);
+  text-shadow: 0 0 28px rgba(212, 176, 106, 0.32);
+}
+
+/* For Colleges white collaboration diagram box -> dark navy + gold */
+body .app-shell #main-content :is(
+  .college-collaboration-visual,
+  .colleges-cta-visual,
+  .college-cta-visual,
+  .college-visual-box,
+  .college-discussion-visual
+) {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(212, 176, 106, 0.12), transparent 62%),
+    linear-gradient(145deg, #111e3b, #080e21);
+  border: 1px solid rgba(212, 176, 106, 0.32);
+  color: var(--light-gold);
+}
+
+body .app-shell #main-content :is(
+  .college-collaboration-visual,
+  .colleges-cta-visual,
+  .college-cta-visual,
+  .college-visual-box,
+  .college-discussion-visual
+) svg {
+  color: var(--light-gold);
+}
+
+/* Campus Connect FAQ accordion text visibility */
+body .app-shell #main-content :is(
+  .campus-faq-item,
+  .campus-faq-list
+) :is(button, summary, .campus-faq-trigger, .campus-faq-question, h3, span) {
+  color: var(--warm-white);
+}
+
+body .app-shell #main-content .campus-faq-item p {
+  color: var(--silver-blue);
+}
+
+/* Subtle interactive polish for buttons, tabs, and filter pills */
+body .app-shell #main-content :is(
+  .button-link,
+  .archive-filters button,
+  .speakup-category-list button,
+  .community-journey-step,
+  .initiative-timeline-step,
+  .journey-choice,
+  .opportunity-filter-button,
+  .speakup-reset,
+  .feature-action,
+  .feature-secondary-action
+) {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+body .app-shell #main-content :is(
+  .archive-filters button,
+  .speakup-category-list button,
+  .journey-choice,
+  .opportunity-filter-button,
+  .speakup-reset
+):hover {
+  transform: translateY(-2px);
+  border-color: var(--antique-gold);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+body .app-shell #main-content :is(
+  .archive-filters button,
+  .speakup-category-list button,
+  .community-journey-step,
+  .initiative-timeline-step,
+  .button-link
+):active {
+  transform: translateY(0) scale(0.98);
+}
+
+body .app-shell #main-content :is(
+  .illustrative-step-icon,
+  .illustrative-step-marker,
+  .illustrative-node,
+  .initiative-step-icon,
+  .about-value-icon,
+  .experience-icon
+) {
+  background: #111e3b;
+  border: 1px solid rgba(212, 176, 106, 0.45);
+  color: var(--light-gold);
+}

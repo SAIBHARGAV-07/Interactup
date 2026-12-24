@@ -10,19 +10,20 @@ function EncouragedExperiences() {
     >
       <div className="container about-experiences-layout">
         <Reveal className="experiences-intro">
-          <p className="about-section-index">06 / WHAT WE ENCOURAGE</p>
+          <p className="about-section-index">06 / PATHWAYS DESCRIBED BY INTERACTUP</p>
           <h2 id="about-experiences-title">
             Make learning
             <br />
             <span>an experience.</span>
           </h2>
           <p>
-            InteractUp encourages young people to explore, contribute, and
-            connect through experiences that put curiosity into practice.
+            The official website describes these pathways across speaking,
+            campus partnerships, live projects, startup building, and
+            international exchange.
           </p>
           <p className="experiences-note">
-            These are focus areas, not claims about completed events or a list of
-            currently available programs.
+            Descriptions do not confirm completed events, active programs, or
+            current openings.
           </p>
         </Reveal>
         <Reveal className="experience-list-wrap" delay={0.08}>

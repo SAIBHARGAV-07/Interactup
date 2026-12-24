@@ -9,7 +9,7 @@ import OpportunityDetailsDialog from '../components/opportunities/OpportunityDet
 import OpportunityFilters from '../components/opportunities/OpportunityFilters.jsx'
 import OpportunityHero from '../components/opportunities/OpportunityHero.jsx'
 import {
-  illustrativeOpportunities,
+  pathwaySummaries,
   opportunityCategories,
   opportunityTypes,
 } from '../data/opportunities.js'
@@ -24,7 +24,7 @@ function OpportunitiesPage() {
   const filteredOpportunities = useMemo(() => {
     const searchTerm = query.trim().toLowerCase()
 
-    return illustrativeOpportunities.filter((opportunity) => {
+    return pathwaySummaries.filter((opportunity) => {
       const matchesSearch =
         !searchTerm ||
         [
@@ -46,8 +46,8 @@ function OpportunitiesPage() {
   )
 
   usePageMetadata(
-    'Opportunities | InteractUp',
-    'Explore illustrative opportunities across competitions, internships, entrepreneurship, leadership, networking, and innovation.',
+    'Live Projects & Pathways | InteractUp',
+    'Explore live-project tracks, competition formats, internship and freelancing pathways, speaking practice, and startup ecosystems described by InteractUp.',
   )
 
   function clearFilters() {
@@ -74,18 +74,18 @@ function OpportunitiesPage() {
           <div className="opportunity-results-heading">
             <div>
               <p className="opportunity-section-index">
-                02 / OPPORTUNITY EXPLORER
+                02 / LIVE PROJECTS & PATHWAYS
               </p>
               <h2 id="opportunity-results-title">
-                Find an experience
+                Explore a pathway
                 <br />
-                to explore.
+                that fits your interest.
               </h2>
             </div>
             <p className="opportunity-results-intro">
-              Browse by interest or search for a starting point. These sample
-              entries demonstrate the experience; they are not verified open
-              opportunities.
+              Search pathway descriptions and project tracks. Current
+              availability, schedules, and eligibility have not been verified
+              by this project.
             </p>
           </div>
 
@@ -96,14 +96,15 @@ function OpportunitiesPage() {
             hasFilters={hasFilters}
             onClearFilters={clearFilters}
             onTypeChange={setActiveType}
-            totalCount={illustrativeOpportunities.length}
+            totalCount={pathwaySummaries.length}
             types={opportunityTypes}
           />
 
           <p className="opportunity-demo-notice" role="note">
             <Info aria-hidden="true" size={18} />
-            Every listing below is an illustrative demo, not a live or verified
-            opportunity.
+            These summaries are based on descriptions visible on InteractUp’s
+            official website. They are not confirmed openings, and this site
+            does not accept applications.
           </p>
 
           {filteredOpportunities.length > 0 ? (
@@ -121,10 +122,10 @@ function OpportunitiesPage() {
               <span className="empty-state-mark" aria-hidden="true">
                 <Search size={22} />
               </span>
-              <h3>No matching demos found</h3>
+              <h3>No matching pathways found</h3>
               <p>
-                Try a different keyword or remove a filter to see more
-                illustrative experiences.
+                Try another keyword or remove a filter to browse other
+                described pathways.
               </p>
               <button
                 className="empty-state-reset"

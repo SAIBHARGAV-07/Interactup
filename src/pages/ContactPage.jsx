@@ -1,15 +1,17 @@
 import { useState } from 'react'
 import {
   ArrowRight,
+  ArrowUpRight,
   CheckCircle2,
   Copy,
   MessageCircle,
+  RotateCcw,
 } from 'lucide-react'
-import ButtonLink from '../components/common/ButtonLink.jsx'
 import EditorialPhoto from '../components/common/EditorialPhoto.jsx'
 import Reveal from '../components/common/Reveal.jsx'
 import usePageMetadata from '../hooks/usePageMetadata.js'
 import { visualStories } from '../data/photography.js'
+import { officialLinks } from '../data/officialContent.js'
 import './EngagementPages.css'
 
 const enquiryTypes = [
@@ -101,6 +103,14 @@ function ContactPage() {
     return errors[name] ? `${name}-error` : undefined
   }
 
+  function resetForm() {
+    setForm(initialForm)
+    setErrors({})
+    setSummary('')
+    setStatus('Form cleared. Nothing was sent.')
+    setCopyStatus('')
+  }
+
   return (
     <div className="engagement-page contact-page">
       <section aria-labelledby="contact-title" className="eng-hero contact-hero">
@@ -109,12 +119,12 @@ function ContactPage() {
             <p className="eng-eyebrow"><span /> CONTACT INTERACTUP</p>
             <h1 id="contact-title">Let’s start a conversation.</h1>
             <p className="eng-hero-lede">
-              Whether you are a student, institution, organization, or simply
-              curious, share what you would like to explore.
+              Use one of the verified public InteractUp channels below, or
+              prepare an enquiry summary to copy and send yourself.
             </p>
             <div className="contact-hero-note">
               <MessageCircle aria-hidden="true" size={19} />
-              <p>Tell us what brings you here. We’ll make the next step clear.</p>
+              <p>This form does not send messages or notify InteractUp.</p>
             </div>
           </Reveal>
           <Reveal className="contact-hero-art">
@@ -133,14 +143,25 @@ function ContactPage() {
             <p className="eng-section-index">01 / YOUR ENQUIRY</p>
             <h2 id="contact-form-title">What would you like to talk about?</h2>
             <p>
-              Complete the form with a few details. We’ll prepare a copyable
-              summary for you. This page does not send messages to a server.
+              Complete the form to prepare a copyable summary in your browser.
+              Nothing is sent to a server from this page.
             </p>
+            <nav aria-label="Official InteractUp contact channels" className="official-contact-links">
+              <a href={officialLinks.whatsappContact} rel="noreferrer" target="_blank">
+                WhatsApp contact <ArrowUpRight aria-hidden="true" size={16} />
+              </a>
+              <a href={officialLinks.linkedin} rel="noreferrer" target="_blank">
+                LinkedIn <ArrowUpRight aria-hidden="true" size={16} />
+              </a>
+              <a href={officialLinks.instagram} rel="noreferrer" target="_blank">
+                Instagram <ArrowUpRight aria-hidden="true" size={16} />
+              </a>
+            </nav>
             <div className="contact-delivery-note">
               <CheckCircle2 aria-hidden="true" size={19} />
               <p>
-                No verified official email or delivery endpoint is configured
-                in this project, so nothing will be sent automatically.
+                Official public channels are linked above. The enquiry form is
+                not connected to any of them and does not send automatically.
               </p>
             </div>
           </Reveal>
@@ -214,9 +235,19 @@ function ContactPage() {
                 </label>
               </div>
               {status && <p aria-live="polite" className="contact-status">{status}</p>}
-              <button className="button-link contact-submit" type="submit">
-                Prepare my enquiry <ArrowRight aria-hidden="true" size={17} />
-              </button>
+              <div className="contact-form-actions">
+                <button className="button-link contact-submit" type="submit">
+                  Prepare my enquiry <ArrowRight aria-hidden="true" size={17} />
+                </button>
+                <button
+                  className="eng-reset-button"
+                  onClick={resetForm}
+                  type="button"
+                >
+                  <RotateCcw aria-hidden="true" size={16} />
+                  Clear form
+                </button>
+              </div>
             </form>
 
             {summary && (
@@ -236,16 +267,6 @@ function ContactPage() {
         </div>
       </section>
 
-      <section className="eng-closing-band">
-        <div className="container eng-closing-content">
-          <MessageCircle aria-hidden="true" size={28} />
-          <div>
-            <p className="eng-eyebrow">LOOKING FOR A PLACE TO BEGIN?</p>
-            <h2>Explore the community and opportunities.</h2>
-          </div>
-          <ButtonLink to="/community">Visit the community</ButtonLink>
-        </div>
-      </section>
     </div>
   )
 }

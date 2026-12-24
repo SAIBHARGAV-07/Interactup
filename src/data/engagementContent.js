@@ -1,155 +1,121 @@
-export const journeyInterests = [
-  'Technology',
-  'Business',
-  'Leadership',
-  'Creativity',
-  'Social Impact',
-  'Communication',
+export const journeyProfiles = [
+  'Student',
+  'Working professional',
+  'Startup founder or builder',
+  'College or university representative',
 ]
 
-export const journeyGoals = [
-  'Learn',
-  'Compete',
-  'Lead',
-  'Build',
-  'Connect',
-  'Explore',
+export const journeyPriorities = [
+  'Public speaking & debate',
+  'Leadership & communication',
+  'Live projects & research',
+  'Startup building',
+  'Meeting people & community',
 ]
 
-export const journeyExperienceLevels = [
-  'Beginner',
-  'Intermediate',
-  'Advanced',
+export const journeyWeeklyCommitments = [
+  '1–2 hours',
+  '3–5 hours',
+  '6+ hours',
 ]
 
-const goalGuidance = {
-  Learn: 'Prioritize places to build knowledge and try new approaches.',
-  Compete: 'Look for challenge-based experiences where you can test your skills.',
-  Lead: 'Focus on opportunities to take initiative and bring people together.',
-  Build: 'Explore practical ways to develop an idea with others.',
-  Connect: 'Start with communities and spaces that bring perspectives together.',
-  Explore: 'Stay open to several directions and discover what feels relevant.',
+const profileGuidance = {
+  Student:
+    'For students across academic streams, start by exploring the pathways relevant to your interests.',
+  'Working professional':
+    'For working professionals, explore peer learning, communication, and collaboration pathways.',
+  'Startup founder or builder':
+    'For founders and builders, explore the startup, project, and collaboration ecosystems.',
+  'College or university representative':
+    'For colleges and universities, review the chapter and campus partnership information.',
 }
 
-const levelGuidance = {
-  Beginner: 'A welcoming first step can help you get started.',
-  Intermediate: 'Build on what you already know and find a next challenge.',
-  Advanced: 'Look for ways to deepen your practice and share your perspective.',
-}
-
-const interestDestinations = {
-  Technology: [
-    {
-      title: 'Innovation themes',
-      description: 'Explore creative problem-solving and innovation focus areas.',
-      to: '/initiatives',
-    },
-    {
-      title: 'Opportunity explorer',
-      description: 'Browse illustrative technology and innovation categories.',
-      to: '/opportunities',
-    },
-    {
-      title: 'Your next step',
-      description: 'Use the journey page to consider a direction that fits you.',
-      to: '/journey',
-    },
-  ],
-  Business: [
-    {
-      title: 'Entrepreneurship themes',
-      description: 'Explore how early ideas can be shaped and tested.',
-      to: '/initiatives',
-    },
-    {
-      title: 'Connect with organizations',
-      description: 'Learn about potential ways organizations can engage.',
-      to: '/brands',
-    },
-    {
-      title: 'Opportunity explorer',
-      description: 'Browse illustrative business and entrepreneurship categories.',
-      to: '/opportunities',
-    },
-  ],
-  Leadership: [
-    {
-      title: 'Community',
-      description: 'Find ways to connect, learn, and contribute with others.',
-      to: '/community',
-    },
-    {
-      title: 'Initiative themes',
-      description: 'Explore leadership and collaboration areas.',
-      to: '/initiatives',
-    },
-    {
-      title: 'Opportunity explorer',
-      description: 'Browse illustrative leadership-related categories.',
-      to: '/opportunities',
-    },
-  ],
-  Creativity: [
+const priorityDestinations = {
+  'Public speaking & debate': [
     {
       title: 'SpeakUp Studio',
-      description: 'Try a short speaking prompt and reflect on your delivery.',
+      description:
+        'Use the local prompt and timer to practice a short talk; the tool does not record audio.',
       to: '/speakup',
     },
     {
-      title: 'Opportunity explorer',
-      description: 'Browse illustrative creative and innovation categories.',
-      to: '/opportunities',
-    },
-    {
-      title: 'Initiative themes',
-      description: 'Explore creativity and innovation focus areas.',
+      title: 'Speaking ecosystems',
+      description:
+        'Explore Fluency & Weekend Sessions, InspireTalk, and Theatre Group descriptions.',
       to: '/initiatives',
     },
   ],
-  'Social Impact': [
+  'Leadership & communication': [
     {
-      title: 'Community',
-      description: 'Explore ways people can learn and collaborate together.',
+      title: 'Community pathways',
+      description:
+        'Explore the community page and the ecosystems centered on speaking and leadership.',
       to: '/community',
     },
     {
-      title: 'Initiative themes',
-      description: 'See how collaboration and impact are approached as themes.',
+      title: 'Ecosystem directory',
+      description:
+        'Browse all 13 ecosystem names published on the official website.',
       to: '/initiatives',
-    },
-    {
-      title: 'Opportunity explorer',
-      description: 'Browse illustrative social impact categories.',
-      to: '/opportunities',
     },
   ],
-  Communication: [
+  'Live projects & research': [
     {
-      title: 'SpeakUp Studio',
-      description: 'Practice expressing an idea with a short speaking prompt.',
-      to: '/speakup',
+      title: 'Live project tracks',
+      description:
+        'Review the six project themes summarized from the official website.',
+      to: '/live-projects',
     },
     {
-      title: 'Leadership themes',
-      description: 'Explore ways to develop initiative and shared responsibility.',
+      title: 'College partnerships',
+      description:
+        'Explore campus projects and other college partnership areas.',
+      to: '/colleges',
+    },
+  ],
+  'Startup building': [
+    {
+      title: 'Startup ecosystems',
+      description:
+        'Explore Start-Up Group, Blueprint Syndicate, and related ecosystem descriptions.',
       to: '/initiatives',
     },
     {
-      title: 'Community',
-      description: 'Find ways to connect and exchange ideas with others.',
+      title: 'Project and collaboration pathways',
+      description:
+        'Review project track themes; current openings and details are unverified.',
+      to: '/live-projects',
+    },
+  ],
+  'Meeting people & community': [
+    {
+      title: 'Community experience',
+      description:
+        'Explore the community overview and illustrative photography gallery.',
       to: '/community',
+    },
+    {
+      title: 'Find the right ecosystem',
+      description:
+        'Compare the 13 ecosystem descriptions and choose what to explore next.',
+      to: '/initiatives',
     },
   ],
 }
 
-export function getJourneyRecommendations(interest, goal, level) {
-  const destinations = interestDestinations[interest]
-
-  if (!destinations || !goalGuidance[goal] || !levelGuidance[level]) return []
+export function getJourneyRecommendations(profile, priority, weeklyCommitment) {
+  const destinations = priorityDestinations[priority]
+  if (
+    !profileGuidance[profile] ||
+    !destinations ||
+    !journeyWeeklyCommitments.includes(weeklyCommitment)
+  ) {
+    return []
+  }
 
   return destinations.map((destination) => ({
     ...destination,
-    description: `${goalGuidance[goal]} ${levelGuidance[level]} ${destination.description}`,
+    description: `${profileGuidance[profile]} ${destination.description} You selected ${weeklyCommitment} per week; confirm any real program schedule directly with InteractUp.`,
   }))
 }
 

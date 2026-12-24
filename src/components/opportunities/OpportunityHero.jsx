@@ -23,18 +23,19 @@ function OpportunityHero({ query, onQueryChange }) {
         <Reveal className="opportunity-hero-copy">
           <p className="opportunity-eyebrow">
             <span aria-hidden="true" />
-            EXPLORE / OPPORTUNITIES
+            EXPLORE / LIVE PROJECTS & PATHWAYS
           </p>
           <h1 id="opportunities-title">
-            Your next opportunity <span>starts here.</span>
+            Explore the pathways <span>InteractUp describes.</span>
           </h1>
           <p className="opportunity-hero-description">
-            Discover experiences that can help you learn, lead, innovate, and
-            connect. Start with an idea, interest, or direction you want to
-            explore.
+            Browse live-project tracks, competition formats, internships,
+            freelancing, speaking, and startup pathways. This explorer
+            summarizes official-site descriptions; current availability is
+            unverified.
           </p>
           <form
-            aria-label="Search illustrative opportunities"
+            aria-label="Search InteractUp pathways"
             className="opportunity-search"
             onSubmit={handleSubmit}
             role="search"
@@ -63,7 +64,7 @@ function OpportunityHero({ query, onQueryChange }) {
             )}
           </form>
           <a className="opportunity-scroll-link" href="#opportunity-results">
-            Browse experiences <ArrowDown aria-hidden="true" size={16} />
+            Browse pathways <ArrowDown aria-hidden="true" size={16} />
           </a>
         </Reveal>
 

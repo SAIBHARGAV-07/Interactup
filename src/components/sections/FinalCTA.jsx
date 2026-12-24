@@ -1,6 +1,6 @@
 import { ArrowUpRight, UsersRound } from 'lucide-react'
-import { Link } from 'react-router-dom'
 import Reveal from '../common/Reveal.jsx'
+import { officialLinks } from '../../data/officialContent.js'
 
 function FinalCTA() {
   return (
@@ -11,25 +11,21 @@ function FinalCTA() {
         <span className="cta-icon">
           <UsersRound aria-hidden="true" size={22} />
         </span>
-        <p className="section-index section-index-light">YOUR NEXT STEP STARTS HERE</p>
+        <p className="section-index section-index-light">YOUR NEXT CONVERSATION STARTS HERE</p>
         <h2 id="final-cta-title">
-          Bring your curiosity.
+          Speak up.
           <br />
-          <span>Leave room for impact.</span>
+          <span>Find your circle.</span>
         </h2>
         <p className="final-cta-copy">
-          Explore what’s possible, find your people, and take the first step
-          toward what matters to you.
+          Practice public speaking, explore InteractUp’s ecosystems, and connect
+          with the official community through its published channels.
         </p>
         <div className="final-cta-actions">
-          <Link className="button-link cta-primary" to="/opportunities">
-            Explore Opportunities
+          <a className="cta-secondary" href={officialLinks.whatsappCommunity} rel="noreferrer" target="_blank">
+            Join Official WhatsApp
             <ArrowUpRight aria-hidden="true" size={17} />
-          </Link>
-          <Link className="cta-secondary" to="/community">
-            Find your community
-            <ArrowUpRight aria-hidden="true" size={17} />
-          </Link>
+          </a>
         </div>
       </Reveal>
     </section>

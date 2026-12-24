@@ -1,104 +1,53 @@
 import {
+  ClipboardCheck,
   Compass,
   Globe,
   Handshake,
   Lightbulb,
+  MessageCircle,
+  Mic,
   Network,
   Rocket,
   Sparkles,
   Trophy,
   UsersRound,
 } from 'lucide-react'
+import { officialEcosystems } from './officialContent.js'
 
 export const initiativePrinciples = [
   {
-    icon: Compass,
-    title: 'Opportunity',
+    icon: Mic,
+    title: 'Public speaking',
     description:
-      'Make room for young people to explore possibilities and take a thoughtful first step.',
+      'Speaking practice, fluency sessions, and impromptu expression are described across the official ecosystem.',
   },
   {
-    icon: Lightbulb,
-    title: 'Innovation',
+    icon: MessageCircle,
+    title: 'Debate & exchange',
     description:
-      'Encourage curiosity, experimentation, and creative ways to approach a question.',
+      'Debate and peer discussion are named as ways to practice communication and exchange perspectives.',
   },
   {
     icon: Trophy,
     title: 'Leadership',
     description:
-      'Support confidence, initiative, and responsibility in the way people work together.',
+      'Leadership development appears in the official site’s community and campus descriptions.',
   },
   {
-    icon: UsersRound,
-    title: 'Collaboration',
+    icon: ClipboardCheck,
+    title: 'Live projects',
     description:
-      'Bring different perspectives together to learn, contribute, and move ideas forward.',
-  },
-  {
-    icon: Rocket,
-    title: 'Real-world growth',
-    description:
-      'Connect learning with meaningful questions, reflection, and considered action.',
-  },
-]
-
-export const initiativeThemes = [
-  {
-    icon: Compass,
-    title: 'Youth Leadership',
-    description:
-      'Explore confidence, shared responsibility, and ways to bring people around an idea.',
-    accent: 'leadership',
-    to: '/journey',
-    linkLabel: 'Discover your path',
-  },
-  {
-    icon: Lightbulb,
-    title: 'Innovation & Creativity',
-    description:
-      'Make space for experimentation, imagination, and thoughtful problem-solving.',
-    accent: 'innovation',
-    to: '/opportunities',
-    linkLabel: 'Explore opportunities',
-  },
-  {
-    icon: Rocket,
-    title: 'Entrepreneurship',
-    description:
-      'Consider how an early idea can be explored, tested, and shaped with others.',
-    accent: 'entrepreneurship',
-    to: '/journey',
-    linkLabel: 'Find a direction',
-  },
-  {
-    icon: Trophy,
-    title: 'National Competitions',
-    description:
-      'Explore challenge-based formats that invite young people to apply skills and ideas.',
-    accent: 'competitions',
-    to: '/opportunities',
-    linkLabel: 'Explore opportunities',
-  },
-  {
-    icon: Network,
-    title: 'Collaboration & Networking',
-    description:
-      'Create room for meaningful exchanges between people, interests, and perspectives.',
-    accent: 'collaboration',
-    to: '/community',
-    linkLabel: 'Discover the community',
+      'Field audits, research, campus activation, and corporate collaboration are listed as project themes.',
   },
   {
     icon: Globe,
-    title: 'Global Exposure',
+    title: 'Global community',
     description:
-      'Stay open to ideas and viewpoints that help young people see beyond familiar contexts.',
-    accent: 'global',
-    to: '/journey',
-    linkLabel: 'Discover your path',
+      'InteractUp International is described around youth dialogue and cross-border exchange.',
   },
 ]
+
+export const initiativeThemes = officialEcosystems
 
 export const initiativeStages = [
   {
@@ -146,48 +95,38 @@ export const initiativeStages = [
 export const initiativeAudiences = [
   {
     icon: UsersRound,
-    eyebrow: 'FOR INDIVIDUALS',
-    title: 'Students & young professionals',
+    eyebrow: 'FOR STUDENTS',
+    title: 'Students across streams',
     description:
-      'Explore shared interests, connect with peers, and find a place to begin.',
-    to: '/community',
-    linkLabel: 'Discover the community',
+      'The official website describes community pathways for students across academic disciplines.',
   },
   {
     icon: Rocket,
-    eyebrow: 'FOR EARLY IDEAS',
-    title: 'Aspiring entrepreneurs',
+    eyebrow: 'FOR PROFESSIONALS',
+    title: 'Working professionals',
     description:
-      'Find a direction for learning more about an idea or the questions behind it.',
-    to: '/journey',
-    linkLabel: 'Discover your path',
+      'InteractUp Professionals and domain-based community circles are named on the official site.',
   },
   {
     icon: Lightbulb,
-    eyebrow: 'FOR CREATIVE THINKERS',
-    title: 'Innovators',
+    eyebrow: 'FOR BUILDERS',
+    title: 'Startups & builders',
     description:
-      'Explore opportunities that invite curiosity, experimentation, and new perspectives.',
-    to: '/opportunities',
-    linkLabel: 'Explore opportunities',
+      'Startup and builder ecosystems are described around pitching, exposure, and peer learning.',
   },
   {
     icon: Compass,
     eyebrow: 'FOR EDUCATION',
-    title: 'Colleges & institutions',
+    title: 'Colleges & universities',
     description:
-      'Consider ways to connect campus communities with youth-led possibilities.',
-    to: '/colleges',
-    linkLabel: 'Explore for colleges',
+      'The official site lists campus partnership areas including projects, internships, and immersion.',
   },
   {
     icon: Handshake,
     eyebrow: 'FOR COLLABORATORS',
-    title: 'Brands & organizations',
+    title: 'Corporate & brand partners',
     description:
-      'Explore thoughtful ways to engage with young people and their ideas.',
-    to: '/brands',
-    linkLabel: 'Explore collaboration',
+      'Corporate collaborations and student-facing project themes are described by InteractUp.',
   },
 ]
 

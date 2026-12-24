@@ -1,8 +1,6 @@
-import { ArrowDown, ArrowRight } from 'lucide-react'
-import ButtonLink from '../common/ButtonLink.jsx'
+import { ArrowDown } from 'lucide-react'
 import EditorialPhoto from '../common/EditorialPhoto.jsx'
 import Reveal from '../common/Reveal.jsx'
-import { Link } from 'react-router-dom'
 import { visualStories } from '../../data/photography.js'
 
 function InitiativesHero() {
@@ -16,27 +14,20 @@ function InitiativesHero() {
         <Reveal className="initiatives-hero-copy">
           <p className="initiatives-eyebrow">
             <span aria-hidden="true" />
-            IDEAS / PEOPLE / POSSIBILITY
+            PUBLIC SPEAKING / LEADERSHIP / COMMUNITY
           </p>
           <h1 id="initiatives-page-title">
-            Ideas deserve a platform.
+            Explore 13 specialized
             <br />
-            <span>People deserve an opportunity.</span>
+            <span>InteractUp ecosystems.</span>
           </h1>
           <p className="initiatives-hero-description">
-            Initiatives can help young people explore ideas, develop
-            leadership, collaborate with others, and work toward meaningful
-            impact.
+            From student community and professional circles to speaking,
+            theatre, live projects, startup building, and international
+            exchange, discover the ecosystems named on the official website.
           </p>
-          <div className="initiatives-hero-actions">
-            <ButtonLink to="/opportunities">Explore Opportunities</ButtonLink>
-            <Link className="initiatives-hero-secondary" to="/journey">
-              Discover Your Path
-              <ArrowRight aria-hidden="true" size={17} />
-            </Link>
-          </div>
-          <a className="initiatives-scroll-link" href="#initiative-philosophy">
-            Explore the thinking behind it
+          <a className="initiatives-scroll-link" href="#initiative-themes">
+            Browse the ecosystems
             <ArrowDown aria-hidden="true" size={16} />
           </a>
         </Reveal>

@@ -1,6 +1,4 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import ButtonLink from '../common/ButtonLink.jsx'
+import { ArrowDown } from 'lucide-react'
 import EditorialPhoto from '../common/EditorialPhoto.jsx'
 import Reveal from '../common/Reveal.jsx'
 import { visualStories } from '../../data/photography.js'
@@ -16,26 +14,20 @@ function CommunityHero() {
         <Reveal className="community-hero-copy">
           <p className="community-eyebrow">
             <span aria-hidden="true" />
-            A SPACE FOR SHARED POSSIBILITY
+            A FREE GLOBAL SPEAKING & LEADERSHIP COMMUNITY
           </p>
           <h1 id="community-page-title">
-            Big ideas grow
+            Speak, debate,
             <br />
-            <span>better together.</span>
+            <span>lead together.</span>
           </h1>
           <p className="community-hero-description">
-            InteractUp connects students and young professionals through shared
-            opportunities, collaboration, leadership, and innovation.
+            The official website describes a community for students across
+            disciplines, working professionals, and founders to practice
+            public speaking, debate, and leadership.
           </p>
-          <div className="community-hero-actions">
-            <ButtonLink to="/opportunities">Explore opportunities</ButtonLink>
-            <Link className="community-text-link" to="/journey">
-              Discover your path
-              <ArrowUpRight aria-hidden="true" size={16} />
-            </Link>
-          </div>
           <a className="community-scroll-link" href="#community-audiences">
-            Find your place in the picture
+            Who the community brings together
             <ArrowDown aria-hidden="true" size={16} />
           </a>
         </Reveal>

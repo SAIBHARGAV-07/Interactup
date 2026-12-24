@@ -93,7 +93,8 @@ function OpportunityDetailsDialog({ opportunity, onClose }) {
             </a>
           ) : (
             <p className="dialog-no-destination">
-              No verified application destination is attached to this demo.
+              No verified application or contact destination is attached to
+              this pathway summary.
             </p>
           )}
         </div>

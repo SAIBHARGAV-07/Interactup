@@ -1,5 +1,4 @@
 import { ArrowDown } from 'lucide-react'
-import ButtonLink from '../common/ButtonLink.jsx'
 import EditorialPhoto from '../common/EditorialPhoto.jsx'
 import Reveal from '../common/Reveal.jsx'
 import { visualStories } from '../../data/photography.js'
@@ -15,17 +14,16 @@ function AboutHero() {
             ABOUT INTERACTUP
           </p>
           <h1 id="about-title">
-            A generation connected by <span>opportunity.</span>
+            A global community to <span>speak, lead, and connect.</span>
           </h1>
           <p className="about-hero-description">
-            InteractUp is a national-level youth empowerment initiative
-            connecting students and young professionals with opportunities,
-            leadership, innovation, and collaboration.
+            The official website describes InteractUp as a free public
+            speaking and leadership community for students across disciplines,
+            working professionals, and founders.
           </p>
           <div className="about-hero-actions">
-            <ButtonLink to="/opportunities">Explore opportunities</ButtonLink>
             <a className="about-scroll-link" href="#about-story">
-              Discover our purpose
+              Explore the ecosystem
               <ArrowDown aria-hidden="true" size={16} />
             </a>
           </div>

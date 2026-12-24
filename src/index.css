@@ -1,26 +1,48 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 @import './styles/layout.css';
 
 :root {
-  color-scheme: light;
-  --arctic-white: #f8faff;
-  --electric-cobalt: #2563eb;
-  --indigo: #4f46e5;
-  --neo-cyan: #06b6d4;
-  --midnight-navy: #111827;
-  --violet: #8b5cf6;
+  color-scheme: dark;
+  --deep-space-navy: #0a1026;
+  --midnight-blue: #142b52;
+  --royal-blue: #254a7a;
+  --steel-blue: #5d7ea8;
+  --antique-gold: #d4b06a;
+  --light-gold: #f0d79a;
+  --warm-white: #f8f6ee;
+  --silver-blue: #c7d2e0;
 
-  --color-page: var(--arctic-white);
-  --color-surface: #ffffff;
-  --color-ink: var(--midnight-navy);
-  --color-muted: #64748b;
-  --color-line: #e4e9f2;
-  --color-primary: var(--electric-cobalt);
-  --font-heading: 'Manrope', 'Segoe UI', sans-serif;
+  --arctic-white: var(--warm-white);
+  --electric-cobalt: var(--royal-blue);
+  --indigo: var(--midnight-blue);
+  --neo-cyan: var(--light-gold);
+  --midnight-navy: var(--deep-space-navy);
+  --violet: var(--antique-gold);
+
+  --color-page: var(--deep-space-navy);
+  --color-surface: #111b35;
+  --color-ink: var(--warm-white);
+  --color-muted: var(--silver-blue);
+  --color-subtle: #aab8cd;
+  --color-line: rgba(199, 210, 224, 0.18);
+  --color-primary: var(--antique-gold);
+  --text-on-dark-primary: #F8F6EE;
+  --text-on-dark-secondary: #C7D2E0;
+  --text-on-dark-accent: #F0D79A;
+  --text-on-light-primary: #0A1026;
+  --text-on-light-secondary: #526078;
+  --text-on-light-muted: #637188;
+  --text-on-light-accent: #806126;
+  --text-on-light-link: #1D4ED8;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'DM Sans', 'Segoe UI', sans-serif;
   --container-width: 1200px;
-  --shadow-soft: 0 16px 48px rgba(27, 47, 91, 0.08);
+  --shadow-soft: 0 18px 54px rgba(0, 0, 0, 0.24);
 
   font-family: var(--font-body);
   color: var(--color-ink);
@@ -37,8 +59,12 @@
 
 html {
   min-width: 320px;
-  scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+  scroll-behavior: auto;
+}
+
+main [id] {
+  scroll-margin-top: 30px;
+  scroll-padding-top: 2rem;
 }
 
 body {
@@ -70,13 +96,13 @@ a {
 }
 
 ::selection {
-  color: #ffffff;
-  background: var(--indigo);
+  color: var(--deep-space-navy);
+  background: var(--light-gold);
 }
 
 :focus-visible {
-  outline: 3px solid var(--neo-cyan);
-  outline-offset: 4px;
+  outline: 3px solid var(--light-gold);
+  outline-offset: 3px;
 }
 
 h1,
@@ -91,23 +117,23 @@ h2,
 h3 {
   color: var(--color-ink);
   font-family: var(--font-heading);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.03em;
 }
 
 h1 {
-  font-size: clamp(2.75rem, 6vw, 5.75rem);
+  font-size: clamp(2.65rem, 5.6vw, 5.25rem);
   font-weight: 700;
-  line-height: 1.04;
+  line-height: 1.06;
 }
 
 h2 {
-  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-size: clamp(2rem, 3.8vw, 3rem);
   font-weight: 700;
-  line-height: 1.12;
+  line-height: 1.15;
 }
 
 h3 {
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-size: clamp(1.25rem, 1.9vw, 1.65rem);
   font-weight: 700;
   line-height: 1.25;
 }
@@ -123,10 +149,10 @@ p {
   justify-content: center;
   gap: 12px;
   padding: 0 22px;
-  border: 1px solid var(--electric-cobalt);
+  border: 1px solid var(--antique-gold);
   border-radius: 6px;
-  background: var(--electric-cobalt);
-  color: #ffffff;
+  background: var(--antique-gold);
+  color: var(--deep-space-navy);
   font-size: 0.9rem;
   font-weight: 700;
   transition:
@@ -138,9 +164,13 @@ p {
 
 .button-link:hover {
   transform: translateY(-2px);
-  border-color: #1d4ed8;
-  background: #1d4ed8;
-  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.2);
+  border-color: var(--light-gold);
+  background: var(--light-gold);
+  box-shadow: 0 10px 24px rgba(212, 176, 106, 0.2);
+}
+
+.button-link:active {
+  transform: translateY(0);
 }
 
 .text-link {
@@ -154,7 +184,7 @@ p {
 }
 
 .text-link:hover {
-  color: var(--electric-cobalt);
+  color: var(--light-gold);
 }
 
 @media (max-width: 320px) {

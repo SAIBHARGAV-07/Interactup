@@ -16,115 +16,103 @@ export const communityAudiences = [
     icon: GraduationCap,
     title: 'Students',
     description:
-      'Explore new interests, build confidence, and find people who share your curiosity.',
+      'Students across academic streams are among the audiences named by the official website.',
   },
   {
     icon: BriefcaseBusiness,
-    title: 'Young professionals',
+    title: 'Working professionals',
     description:
-      'Keep learning, exchange perspectives, and connect experience with new ideas.',
+      'Working professionals can explore communication, leadership, and community pathways.',
   },
   {
     icon: Rocket,
-    title: 'Aspiring entrepreneurs',
+    title: 'Startups and builders',
     description:
-      'Think through early ideas with others who enjoy asking what could be possible.',
+      'Founders and builders are named as part of the wider InteractUp community.',
   },
   {
-    icon: Lightbulb,
-    title: 'Innovators and creative thinkers',
+    icon: Network,
+    title: 'Global participants',
     description:
-      'Bring imagination, curiosity, and a willingness to experiment into the mix.',
+      'The official site describes a global community connecting people across locations.',
   },
 ]
 
 export const communityPillars = [
   {
     icon: Network,
-    title: 'Connect',
+    title: 'Speak',
     description:
-      'Build meaningful connections across interests, experiences, and perspectives.',
+      'Practice public speaking, fluency, and impromptu expression.',
   },
   {
     icon: Compass,
-    title: 'Learn',
+    title: 'Debate',
     description:
-      'Stay curious, exchange knowledge, and take thoughtful next steps.',
+      'Exchange ideas and listen across different perspectives.',
   },
   {
     icon: Medal,
     title: 'Lead',
     description:
-      'Practice responsibility, confidence, and inclusive leadership.',
+      'Explore leadership development as part of the community ecosystem.',
   },
   {
     icon: Lightbulb,
-    title: 'Create',
+    title: 'Build',
     description:
-      'Turn questions and imagination into ideas worth exploring.',
+      'Explore startup and builder pathways described by InteractUp.',
   },
   {
     icon: UsersRound,
     title: 'Collaborate',
     description:
-      'Combine strengths, listen well, and make progress together.',
+      'Review live-project and campus collaboration pathways.',
   },
   {
     icon: Sparkles,
-    title: 'Grow',
+    title: 'Connect',
     description:
-      'Reflect, adapt, and develop at a pace that feels right for you.',
+      'Explore community pathways across InteractUp’s named ecosystems.',
   },
 ]
 
 export const participationPaths = [
   {
     icon: Trophy,
-    title: 'Competitions',
+    title: 'Live project tracks',
     description:
-      'Explore challenge-based experiences that invite you to test skills and ideas.',
-    to: '/opportunities',
-    linkLabel: 'Explore opportunity categories',
+      'Review audit, research, campus activation, and corporate collaboration themes.',
   },
   {
     icon: Network,
-    title: 'Networking',
+    title: 'Public speaking & debate',
     description:
-      'Use conversation and shared interests to discover new perspectives.',
-    to: '/journey',
-    linkLabel: 'Find your path',
+      'Use the local practice experience and browse speaking-focused ecosystems.',
   },
   {
     icon: Medal,
-    title: 'Leadership experiences',
+    title: 'College chapters',
     description:
-      'Look for ways to practice initiative, listening, and shared responsibility.',
-    to: '/opportunities',
-    linkLabel: 'Browse illustrative experiences',
+      'Explore campus competitions, projects, internships, and immersion themes.',
   },
   {
     icon: Rocket,
-    title: 'Entrepreneurship',
+    title: 'Startups & builders',
     description:
-      'Explore learning experiences centered on shaping and testing early ideas.',
-    to: '/opportunities',
-    linkLabel: 'Explore opportunity categories',
+      'Discover the Start-Up Group and Blueprint Syndicate descriptions.',
   },
   {
     icon: UsersRound,
-    title: 'Collaborative projects',
+    title: 'Community pathways',
     description:
-      'Bring different strengths together and make room for shared progress.',
-    to: '/campus-connect',
-    linkLabel: 'Explore Campus Connect',
+      'Use a local quiz to find sections of this site relevant to your interests.',
   },
   {
     icon: Lightbulb,
-    title: 'Innovation initiatives',
+    title: 'International ecosystem',
     description:
-      'Follow curiosity, experiment thoughtfully, and make ideas tangible.',
-    to: '/initiatives',
-    linkLabel: 'Explore initiatives',
+      'Explore InteractUp International and the other named community ecosystems.',
   },
 ]
 

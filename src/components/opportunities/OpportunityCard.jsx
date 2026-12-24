@@ -17,7 +17,11 @@ function OpportunityCard({ opportunity, onDetails }) {
   const categoryKey = category.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
   return (
-    <article className="opportunity-card" data-category={categoryKey}>
+    <article
+      className="opportunity-card"
+      data-category={categoryKey}
+      id={opportunity.id}
+    >
       <div className="opportunity-card-topline">
         <span className="opportunity-category-tag">{category}</span>
         <span className="opportunity-demo-status">{status}</span>
@@ -39,7 +43,7 @@ function OpportunityCard({ opportunity, onDetails }) {
         )}
       </div>
       <div className="opportunity-card-footer">
-        <span className="card-demo-note">Illustrative sample</span>
+        <span className="card-demo-note">Availability unverified</span>
         <button
           aria-haspopup="dialog"
           className="opportunity-details-button"

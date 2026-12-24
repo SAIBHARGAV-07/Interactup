@@ -1,5 +1,4 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { ArrowDown } from 'lucide-react'
 import ButtonLink from '../common/ButtonLink.jsx'
 import EditorialPhoto from '../common/EditorialPhoto.jsx'
 import Reveal from '../common/Reveal.jsx'
@@ -13,22 +12,19 @@ function HomeHero() {
         <Reveal className="hero-copy">
           <p className="eyebrow">
             <span aria-hidden="true" className="eyebrow-mark" />
-            A platform for young people in motion
+            A global student speaking & leadership community
           </p>
           <h1 id="home-title">
-            Where young people
-            <span>turn ideas into impact.</span>
+            You don’t have to be great to start.
+            <span>You have to start.</span>
           </h1>
           <p className="hero-description">
-            Find opportunities to explore, people to build with, and space to
-            shape what comes next.
+            A free community for students across disciplines, working
+            professionals, and founders to practice public speaking, debate,
+            leadership, and real-world collaboration.
           </p>
           <div className="hero-actions">
-            <ButtonLink to="/opportunities">Explore Opportunities</ButtonLink>
-            <Link className="hero-secondary-link" to="/about">
-              Discover InteractUp
-              <ArrowUpRight aria-hidden="true" size={17} />
-            </Link>
+            <ButtonLink to="/journey">Find Your Circle</ButtonLink>
           </div>
         </Reveal>
 
@@ -39,7 +35,7 @@ function HomeHero() {
             priority
           />
         </Reveal>
-        <a className="hero-scroll" href="#mission">
+        <a className="hero-scroll" href="#community-overview">
           <span>Scroll to discover</span>
           <ArrowDown aria-hidden="true" size={15} />
         </a>

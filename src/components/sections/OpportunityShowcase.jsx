@@ -1,41 +1,38 @@
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { opportunityCategories } from '../../data/homeContent.js'
+import { liveProjectTracks } from '../../data/homeContent.js'
 import Reveal from '../common/Reveal.jsx'
 
 function OpportunityShowcase() {
   return (
     <section
-      aria-labelledby="opportunities-title"
+      aria-labelledby="live-projects-title"
       className="opportunity-section"
-      id="opportunities"
+      id="live-projects"
     >
       <div className="container">
         <div className="opportunity-heading">
           <Reveal>
-            <p className="section-index">02 / OPEN UP YOUR OPTIONS</p>
-            <h2 id="opportunities-title">
-              A world of ways
+            <p className="section-index">04 / LIVE PROJECT TRACKS</p>
+            <h2 id="live-projects-title">
+              Live projects
               <br />
-              to <span>find your next.</span>
+              <span>beyond textbooks.</span>
             </h2>
           </Reveal>
           <Reveal className="opportunity-intro" delay={0.08}>
             <p>
-              Every path looks different. Start with the kinds of experiences
-              that spark your curiosity.
+              The official InteractUp site describes pan-India project tracks
+              across field audits, research, campus activation, and corporate
+              collaboration.
             </p>
-            <Link className="inline-arrow-link" to="/opportunities">
-              Explore opportunities
-              <ArrowUpRight aria-hidden="true" size={17} />
-            </Link>
           </Reveal>
         </div>
 
         <div className="category-list">
-          {opportunityCategories.map(({ description, icon: Icon, title }, index) => (
-            <Reveal delay={index * 0.045} key={title}>
-              <Link className="category-row" to="/opportunities">
+          {liveProjectTracks.map(({ description, icon: Icon, id, title, to }, index) => (
+            <Reveal delay={index * 0.045} key={id}>
+              <Link className="category-row" to={to}>
                 <span className="category-number">0{index + 1}</span>
                 <span className="category-icon">
                   <Icon aria-hidden="true" size={20} strokeWidth={1.8} />
@@ -52,8 +49,8 @@ function OpportunityShowcase() {
           ))}
         </div>
         <p className="category-disclaimer">
-          These are opportunity categories to explore, not a live list of
-          currently open roles or programs.
+          These tracks are described on the official website. This reimagining
+          does not confirm current assignments, locations, or recruitment.
         </p>
       </div>
     </section>

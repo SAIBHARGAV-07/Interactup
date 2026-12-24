@@ -10,16 +10,16 @@ function InitiativePhilosophy() {
     >
       <div className="container initiative-philosophy-layout">
         <Reveal className="initiative-philosophy-intro">
-          <p className="initiative-section-index">01 / THE PHILOSOPHY</p>
+          <p className="initiative-section-index">02 / THEMES ACROSS THE ECOSYSTEM</p>
           <h2 id="initiative-philosophy-title">
-            Make room for
+            Speaking, projects,
             <br />
-            what’s possible.
+            <span>leadership, exchange.</span>
           </h2>
           <p>
-            Strong initiatives start by listening to young people and building
-            around their potential. The principles here shape the kind of
-            experiences InteractUp hopes to encourage.
+            These themes summarize areas named on the official website. They
+            are descriptions, not confirmation that a specific activity is
+            currently open.
           </p>
           <div aria-hidden="true" className="initiative-philosophy-mark">
             <span>IDEA</span>
